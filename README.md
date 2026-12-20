@@ -86,6 +86,10 @@ tests/           hand-built fixture and unit tests
    - compares the competitors in the same topic;
    - picks example answers from before and after the change.
 4. **Data health.** The tool reports coverage and errors by country, error hotspots (engine × country × topic), and how the plan's engine mix changed. It also compares the pooled and like-for-like change in overall visibility.
+5. **Write the brief.** Every number and every finding in the brief comes from the data. The three lists in the recommendation work differently:
+   - **Why this topic** is fully computed. Each sentence is a check (how many engines, countries and questions show the change; whether other brands moved; whether the change holds after its start date; whether a competitor gained; the topic's error rate), and a sentence appears only when its check passes.
+   - **What the team should do** is **rule-based**. The tool picks one of three fixed sets of suggestions by what moved most (negative mentions up, own-site citations down, or visibility down) and fills in the brand, topic, change date and the domain that shifted most. The suggestions are starting points written by me, not conclusions drawn from the data, and the team should adapt them.
+   - **What this data cannot tell us** combines two fixed limits that always apply (the data cannot show causes or business impact) with computed caveats that appear only when they apply: whether the domain that shifted most goes with the change, and whether one theme label stands out.
 
 ## Exploratory dashboard
 
@@ -118,6 +122,7 @@ The score is a ranking aid, not a measure of business value. That is a judgment 
 - **Extra measure.** "Answers with a negative mention" (negative mentions ÷ all successful answers) is not in the dictionary. It is labelled as such in the brief.
 - **Three-point threshold.** The 3 pp threshold for flagging moves and the 200-answer and 10-cell sample guards are judgment calls. Change them in `analysis.py` and `render.py`.
 - **Labels.** Sentiment and theme are the export's annotations, spot-checked against the answer text. They are not re-inferred.
+- **Suggested next steps.** These are rule-based templates chosen by what moved, not generated from the answers. A better version would draw them from the claims in the evidence answers.
 
 ## How the work was checked
 
