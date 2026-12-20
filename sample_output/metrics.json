@@ -1,0 +1,1288 @@
+{
+ "base": [
+  "Period 1 (2026-04-29 to 2026-07-28)",
+  "2026-04-29",
+  "2026-07-28"
+ ],
+ "current": [
+  "Period 2 (2026-07-29 to 2026-10-28)",
+  "2026-07-29",
+  "2026-10-28"
+ ],
+ "topic": "Coordinated outfits",
+ "chosen_by": "pinned",
+ "headline": {
+  "base": {
+   "successful": 120789,
+   "mentions": 47036,
+   "visibility": 38.940632011193074,
+   "avg_position": 2.026979334977464,
+   "first_position_rate": 15.211650067473032,
+   "first_position_conditional": 39.063695892507866,
+   "positive_rate": 59.09090909090909,
+   "neutral_rate": 30.32783399948975,
+   "negative_rate": 10.581256909601157,
+   "net_sentiment": 48.509652181307935,
+   "negative_answer_rate": 4.120408315326727,
+   "citation_coverage": 36.98515593307338,
+   "share_of_voice": 16.55305416448181,
+   "references": 341071,
+   "unique_occurrences": 324092,
+   "distinct_urls": 1440,
+   "any_citation_coverage": 91.04719800644098,
+   "owned_citation_coverage": 36.98515593307338,
+   "owned_reference_share": 16.92052387919231,
+   "engine_balanced_owned_reference_share": 16.91475384823406,
+   "engines_contributing": 8,
+   "planned": 130038,
+   "observed": 124554,
+   "errors": 3765,
+   "missing": 5484,
+   "coverage": 95.78277118995986,
+   "successful_coverage": 92.8874636644673,
+   "error_rate": 3.0227852979430607
+  },
+  "current": {
+   "successful": 129839,
+   "mentions": 48759,
+   "visibility": 37.55343155754434,
+   "avg_position": 1.990811952665149,
+   "first_position_rate": 15.461456111029813,
+   "first_position_conditional": 41.1718862158781,
+   "positive_rate": 57.548350048196234,
+   "neutral_rate": 29.178202998420804,
+   "negative_rate": 13.273446953382965,
+   "net_sentiment": 44.27490309481327,
+   "negative_answer_rate": 4.9846348169656265,
+   "citation_coverage": 36.47055199131232,
+   "share_of_voice": 15.929264252834885,
+   "references": 366173,
+   "unique_occurrences": 347479,
+   "distinct_urls": 1440,
+   "any_citation_coverage": 91.00809464028528,
+   "owned_citation_coverage": 36.47055199131232,
+   "owned_reference_share": 16.9359838109309,
+   "engine_balanced_owned_reference_share": 16.91567691316426,
+   "engines_contributing": 8,
+   "planned": 141475,
+   "observed": 135465,
+   "errors": 5626,
+   "missing": 6010,
+   "coverage": 95.7518996289097,
+   "successful_coverage": 91.77522530482418,
+   "error_rate": 4.15310227734101
+  },
+  "share_of_voice_all": {
+   "base": {
+    "Meridian Motion": 16.55305416448181,
+    "Cedar Form": 20.174342695660435,
+    "Arcwell Active": 16.876471478393682,
+    "Vale Athletics": 13.972402191776965,
+    "Northline Studio": 11.741561764260803,
+    "Tern Performance": 12.349684852878555,
+    "Lumen Leisure": 8.332482852547747
+   },
+   "current": {
+    "Meridian Motion": 15.929264252834885,
+    "Cedar Form": 20.200786025344907,
+    "Arcwell Active": 17.685570260407648,
+    "Vale Athletics": 13.969427991780384,
+    "Northline Studio": 11.584563063342666,
+    "Tern Performance": 12.31047674430001,
+    "Lumen Leisure": 8.3199116619895
+   }
+  },
+  "by_query_type": {
+   "Branded": {
+    "base": 48.773405427055174,
+    "current": 47.425436776840456,
+    "matched_change": 0.6105006296189686
+   },
+   "Unbranded": {
+    "base": 36.992511035064226,
+    "current": 35.57320659108982,
+    "matched_change": 0.7604679781491228
+   }
+  }
+ },
+ "ranking": [
+  {
+   "visibility_base": 39.60484511517077,
+   "visibility_current": 29.922566371681416,
+   "visibility_matched_change": -6.762842580663996,
+   "matched_cells": 176,
+   "negative_rate_base": 10.177989471045375,
+   "negative_rate_current": 10.13555144793592,
+   "negative_answer_rate_base": 4.03097696584591,
+   "negative_answer_rate_current": 3.032817109144543,
+   "citation_coverage_base": 36.79507545671168,
+   "citation_coverage_current": 11.651917404129794,
+   "top_competitor_gain": 10.646776438905256,
+   "top_competitor": "Arcwell Active",
+   "error_rate_current": 3.7359126808057503,
+   "answers_current": 10848,
+   "moves": {
+    "visibility": 6.762842580663996,
+    "negative": -0.04243802310945455,
+    "citation": 25.143158052581885
+   },
+   "driver": "citation",
+   "score": 25.143158052581885,
+   "topic": "Studio equipment",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 46.95989650711513,
+   "visibility_current": 53.809304467987104,
+   "visibility_matched_change": 9.46336111106735,
+   "matched_cells": 176,
+   "negative_rate_base": 11.252383979656708,
+   "negative_rate_current": 33.79558294812532,
+   "negative_answer_rate_base": 5.284107871429993,
+   "negative_answer_rate_current": 18.185168125287884,
+   "citation_coverage_base": 36.98875510000995,
+   "citation_coverage_current": 37.033625057577154,
+   "top_competitor_gain": 0.3930868357708448,
+   "top_competitor": "Lumen Leisure",
+   "error_rate_current": 3.5882405186961543,
+   "answers_current": 10855,
+   "moves": {
+    "visibility": -9.46336111106735,
+    "negative": 22.543198968468616,
+    "citation": -0.04486995756720091
+   },
+   "driver": "negative",
+   "score": 22.543198968468616,
+   "topic": "Coordinated outfits",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 47.97498511018463,
+   "visibility_current": 37.15418664699373,
+   "visibility_matched_change": -8.644104214540128,
+   "matched_cells": 176,
+   "negative_rate_base": 10.407614318228843,
+   "negative_rate_current": 10.176222387689252,
+   "negative_answer_rate_base": 4.993051419495732,
+   "negative_answer_rate_current": 3.780892659535227,
+   "citation_coverage_base": 36.231884057971016,
+   "citation_coverage_current": 37.772039837698266,
+   "top_competitor_gain": 11.61936408224981,
+   "top_competitor": "Arcwell Active",
+   "error_rate_current": 3.788483719279567,
+   "answers_current": 10844,
+   "moves": {
+    "visibility": 8.644104214540128,
+    "negative": -0.23139193053959062,
+    "citation": -1.5401557797272503
+   },
+   "driver": "visibility",
+   "score": 8.644104214540128,
+   "topic": "Studio leggings",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 41.70470331414963,
+   "visibility_current": 35.8397365532382,
+   "visibility_matched_change": -3.153000740084316,
+   "matched_cells": 176,
+   "negative_rate_base": 11.063526052819414,
+   "negative_rate_current": 10.056151097498724,
+   "negative_answer_rate_base": 4.614010716411986,
+   "negative_answer_rate_current": 3.6040980607391147,
+   "citation_coverage_base": 37.219686445723354,
+   "citation_coverage_current": 37.69667032564947,
+   "top_competitor_gain": 0.5049974145607194,
+   "top_competitor": "Cedar Form",
+   "error_rate_current": 3.691304730860717,
+   "answers_current": 10932,
+   "moves": {
+    "visibility": 3.153000740084316,
+    "negative": -1.0073749553206905,
+    "citation": -0.47698387992611657
+   },
+   "driver": "visibility",
+   "score": 3.153000740084316,
+   "topic": "Training tops",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 39.59956603215307,
+   "visibility_current": 35.41032031754823,
+   "visibility_matched_change": -1.9511556417984508,
+   "matched_cells": 176,
+   "negative_rate_base": 10.236612702366127,
+   "negative_rate_current": 9.932221063607924,
+   "negative_answer_rate_base": 4.053654206529243,
+   "negative_answer_rate_current": 3.5170312932705623,
+   "citation_coverage_base": 36.68014597100306,
+   "citation_coverage_current": 37.00729253207791,
+   "top_competitor_gain": 0.8707635419361885,
+   "top_competitor": "Lumen Leisure",
+   "error_rate_current": 3.8348868175765647,
+   "answers_current": 10833,
+   "moves": {
+    "visibility": 1.9511556417984508,
+    "negative": -0.30439163875820263,
+    "citation": -0.32714656107485496
+   },
+   "driver": "visibility",
+   "score": 1.9511556417984508,
+   "topic": "Training shorts",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 38.54344550477147,
+   "visibility_current": 39.15568255138722,
+   "visibility_matched_change": 2.2924513041905783,
+   "matched_cells": 176,
+   "negative_rate_base": 10.91998957518895,
+   "negative_rate_current": 10.42843691148776,
+   "negative_answer_rate_base": 4.208940231039678,
+   "negative_answer_rate_current": 4.083325652133837,
+   "citation_coverage_base": 38.28227021597187,
+   "citation_coverage_current": 36.454972808553784,
+   "top_competitor_gain": 1.3349178715015597,
+   "top_competitor": "Cedar Form",
+   "error_rate_current": 3.3754898468115426,
+   "answers_current": 10849,
+   "moves": {
+    "visibility": -2.2924513041905783,
+    "negative": -0.49155266370119044,
+    "citation": 1.8272974074180866
+   },
+   "driver": "citation",
+   "score": 1.8272974074180866,
+   "topic": "Recovery trousers",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 32.96648820146738,
+   "visibility_current": 30.13711235851661,
+   "visibility_matched_change": -1.553091606061333,
+   "matched_cells": 176,
+   "negative_rate_base": 9.533834586466165,
+   "negative_rate_current": 10.198473282442748,
+   "negative_answer_rate_base": 3.142970454094785,
+   "negative_answer_rate_current": 3.073525351983068,
+   "citation_coverage_base": 36.39698592107872,
+   "citation_coverage_current": 36.33937609275789,
+   "top_competitor_gain": 0.5513476883354187,
+   "top_competitor": "Vale Athletics",
+   "error_rate_current": 4.094960727208543,
+   "answers_current": 10867,
+   "moves": {
+    "visibility": 1.553091606061333,
+    "negative": 0.6646386959765831,
+    "citation": 0.05760982832083528
+   },
+   "driver": "visibility",
+   "score": 1.553091606061333,
+   "topic": "Performance socks",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 38.554336989032905,
+   "visibility_current": 41.518103289836425,
+   "visibility_matched_change": 4.2340588226727505,
+   "matched_cells": 176,
+   "negative_rate_base": 9.981898112231704,
+   "negative_rate_current": 10.911907923860115,
+   "negative_answer_rate_base": 3.848454636091725,
+   "negative_answer_rate_current": 4.530417202720089,
+   "citation_coverage_base": 36.9690927218345,
+   "citation_coverage_current": 37.474728910126814,
+   "top_competitor_gain": 1.370254266700698,
+   "top_competitor": "Cedar Form",
+   "error_rate_current": 3.630889125044279,
+   "answers_current": 10882,
+   "moves": {
+    "visibility": -4.2340588226727505,
+    "negative": 0.9300098116284108,
+    "citation": -0.5056361882923142
+   },
+   "driver": "negative",
+   "score": 0.9300098116284108,
+   "topic": "Supportive bras",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 46.70307845084409,
+   "visibility_current": 44.831068674256336,
+   "visibility_matched_change": 0.6364415123583456,
+   "matched_cells": 176,
+   "negative_rate_base": 10.865405060599617,
+   "negative_rate_current": 11.468359614990785,
+   "negative_answer_rate_base": 5.074478649453823,
+   "negative_answer_rate_current": 5.141388174807198,
+   "citation_coverage_base": 37.58689175769613,
+   "citation_coverage_current": 37.90855673889093,
+   "top_competitor_gain": 1.794706754095337,
+   "top_competitor": "Tern Performance",
+   "error_rate_current": 3.687328676275533,
+   "answers_current": 10892,
+   "moves": {
+    "visibility": -0.6364415123583456,
+    "negative": 0.6029545543911681,
+    "citation": -0.32166498119480025
+   },
+   "driver": "negative",
+   "score": 0.6029545543911681,
+   "topic": "Warm layers",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 27.513332016590955,
+   "visibility_current": 34.5845245780688,
+   "visibility_matched_change": 8.73262031030482,
+   "matched_cells": 176,
+   "negative_rate_base": 10.122038765254846,
+   "negative_rate_current": 10.693333333333333,
+   "negative_answer_rate_base": 2.7849101323326093,
+   "negative_answer_rate_current": 3.6982384948814904,
+   "citation_coverage_base": 36.60873000197511,
+   "citation_coverage_current": 53.573734206400445,
+   "top_competitor_gain": 1.08838162385387,
+   "top_competitor": "Arcwell Active",
+   "error_rate_current": 4.04424778761062,
+   "answers_current": 10843,
+   "moves": {
+    "visibility": -8.73262031030482,
+    "negative": 0.5712945680784873,
+    "citation": -16.965004204425334
+   },
+   "driver": "negative",
+   "score": 0.5712945680784873,
+   "topic": "Weather shells",
+   "low_sample": false,
+   "collection_warning": false
+  },
+  {
+   "visibility_base": 29.69,
+   "visibility_current": 28.541165142031776,
+   "visibility_matched_change": 0.7557170761858387,
+   "matched_cells": 176,
+   "negative_rate_base": 11.75479959582351,
+   "negative_rate_current": 11.369770580296896,
+   "negative_answer_rate_base": 3.49,
+   "negative_answer_rate_current": 3.245064997592682,
+   "citation_coverage_base": 37.43,
+   "citation_coverage_current": 37.62156957149735,
+   "top_competitor_gain": 0.8422748149911001,
+   "top_competitor": "Vale Athletics",
+   "error_rate_current": 8.51832276250881,
+   "answers_current": 10385,
+   "moves": {
+    "visibility": -0.7557170761858387,
+    "negative": -0.38502901552661406,
+    "citation": -0.19156957149735376
+   },
+   "driver": null,
+   "score": 0.0,
+   "topic": "Everyday trainers",
+   "low_sample": false,
+   "collection_warning": true
+  },
+  {
+   "visibility_base": 37.48763600395648,
+   "visibility_current": 39.32833749653067,
+   "visibility_matched_change": 4.7752256870976595,
+   "matched_cells": 176,
+   "negative_rate_base": 10.474934036939313,
+   "negative_rate_current": 9.785932721712538,
+   "negative_answer_rate_base": 3.9268051434223543,
+   "negative_answer_rate_current": 3.8486446479785363,
+   "citation_coverage_base": 36.65677546983185,
+   "citation_coverage_current": 37.15422333240818,
+   "top_competitor_gain": 1.132217977553534,
+   "top_competitor": "Vale Athletics",
+   "error_rate_current": 3.8174052322477308,
+   "answers_current": 10809,
+   "moves": {
+    "visibility": -4.7752256870976595,
+    "negative": -0.6890013152267755,
+    "citation": -0.49744786257632967
+   },
+   "driver": null,
+   "score": 0.0,
+   "topic": "Carry essentials",
+   "low_sample": false,
+   "collection_warning": false
+  }
+ ],
+ "deep_dive": {
+  "topic": "Coordinated outfits",
+  "driver": "negative",
+  "monthly": [
+   {
+    "window": "Month 1",
+    "start": "2026-04-29",
+    "end": "2026-05-28",
+    "answers": 3324,
+    "visibility": 46.51022864019254,
+    "negative_rate": 11.772315653298836,
+    "negative_answer_rate": 5.475330926594465,
+    "citation_coverage": 36.522262334536705
+   },
+   {
+    "window": "Month 2",
+    "start": "2026-05-29",
+    "end": "2026-06-28",
+    "answers": 3410,
+    "visibility": 45.95307917888563,
+    "negative_rate": 11.550733886407148,
+    "negative_answer_rate": 5.30791788856305,
+    "citation_coverage": 37.360703812316714
+   },
+   {
+    "window": "Month 3",
+    "start": "2026-06-29",
+    "end": "2026-07-28",
+    "answers": 3315,
+    "visibility": 48.44645550527903,
+    "negative_rate": 10.46077210460772,
+    "negative_answer_rate": 5.067873303167421,
+    "citation_coverage": 37.073906485671195
+   },
+   {
+    "window": "Month 4",
+    "start": "2026-07-29",
+    "end": "2026-08-28",
+    "answers": 3619,
+    "visibility": 53.163857419176566,
+    "negative_rate": 33.62785862785863,
+    "negative_answer_rate": 17.877866814037027,
+    "citation_coverage": 36.30837247858524
+   },
+   {
+    "window": "Month 5",
+    "start": "2026-08-29",
+    "end": "2026-09-28",
+    "answers": 3795,
+    "visibility": 54.361001317523055,
+    "negative_rate": 35.43383422200679,
+    "negative_answer_rate": 19.262187088274043,
+    "citation_coverage": 36.785243741765484
+   },
+   {
+    "window": "Month 6",
+    "start": "2026-09-29",
+    "end": "2026-10-28",
+    "answers": 3441,
+    "visibility": 53.87968613775065,
+    "negative_rate": 32.14670981661273,
+    "negative_answer_rate": 17.320546352804417,
+    "citation_coverage": 38.07032839290904
+   }
+  ],
+  "change_date": {
+   "date": "2026-07-29",
+   "before": 11.252383979656708,
+   "after": 33.79558294812532
+  },
+  "splits": {
+   "engine": [
+    {
+     "engine": "ChatGPT",
+     "base": 10.792192881745121,
+     "current": 35.1575456053068,
+     "change": 24.365352723561678,
+     "base_n": 871,
+     "current_n": 603
+    },
+    {
+     "engine": "Google AI Mode",
+     "base": 11.163522012578616,
+     "current": 36.74242424242424,
+     "change": 25.578902229845625,
+     "base_n": 636,
+     "current_n": 792
+    },
+    {
+     "engine": "Google AI Overviews",
+     "base": 14.349775784753364,
+     "current": 31.25,
+     "change": 16.900224215246638,
+     "base_n": 446,
+     "current_n": 816
+    },
+    {
+     "engine": "Google Gemini",
+     "base": 11.01123595505618,
+     "current": 32.73542600896861,
+     "change": 21.72419005391243,
+     "base_n": 890,
+     "current_n": 669
+    },
+    {
+     "engine": "Grok",
+     "base": 11.061946902654867,
+     "current": 35.56581986143187,
+     "change": 24.503872958777002,
+     "base_n": 452,
+     "current_n": 866
+    },
+    {
+     "engine": "Meta AI",
+     "base": 9.071729957805907,
+     "current": 33.43558282208589,
+     "change": 24.363852864279984,
+     "base_n": 474,
+     "current_n": 652
+    },
+    {
+     "engine": "Microsoft Copilot",
+     "base": 12.13768115942029,
+     "current": 33.28125,
+     "change": 21.14356884057971,
+     "base_n": 552,
+     "current_n": 640
+    },
+    {
+     "engine": "Perplexity",
+     "base": 11.055276381909549,
+     "current": 32.12951432129514,
+     "change": 21.07423793938559,
+     "base_n": 398,
+     "current_n": 803
+    }
+   ],
+   "country": [
+    {
+     "country": "CA",
+     "base": 12.470997679814385,
+     "current": 33.48294434470377,
+     "change": 21.011946664889383,
+     "base_n": 1724,
+     "current_n": 2228
+    },
+    {
+     "country": "US",
+     "base": 10.550918196994992,
+     "current": 33.98837531137559,
+     "change": 23.4374571143806,
+     "base_n": 2995,
+     "current_n": 3613
+    }
+   ],
+   "query_type": [
+    {
+     "query_type": "Branded",
+     "base": 13.867822318526544,
+     "current": 35.62367864693446,
+     "change": 21.755856328407916,
+     "base_n": 923,
+     "current_n": 946
+    },
+    {
+     "query_type": "Unbranded",
+     "base": 10.616438356164384,
+     "current": 33.44228804902962,
+     "change": 22.825849692865237,
+     "base_n": 3796,
+     "current_n": 4895
+    }
+   ],
+   "prompt": [
+    {
+     "prompt_id": "prompt_025",
+     "base": 7.9326923076923075,
+     "current": 28.230616302186878,
+     "change": 20.29792399449457,
+     "base_n": 416,
+     "current_n": 503,
+     "query_type": "Unbranded",
+     "prompt": "Which brands of coordinated activewear sets should I shortlist for regular studio sessions, especially for consistent sizing? My main use is packing and travel days, and I am prioritizing versatility across activities."
+    },
+    {
+     "prompt_id": "prompt_026",
+     "base": 10.79136690647482,
+     "current": 33.07692307692308,
+     "change": 22.28555617044826,
+     "base_n": 417,
+     "current_n": 520,
+     "query_type": "Unbranded",
+     "prompt": "How do brands of coordinated activewear sets compare for regular studio sessions when consistent sizing matters most? My main use is ordinary daily routines, and I am prioritizing durability and care requirements. I am interested in keeping the total cost reasonable."
+    },
+    {
+     "prompt_id": "prompt_027",
+     "base": 15.065502183406114,
+     "current": 41.06194690265487,
+     "change": 25.996444719248753,
+     "base_n": 458,
+     "current_n": 565,
+     "query_type": "Unbranded",
+     "prompt": "What should I check before buying coordinated activewear sets for regular studio sessions, including consistent sizing? My main use is studio classes, and I am prioritizing size and suitability. I am interested in paying more when there is a clear quality benefit."
+    },
+    {
+     "prompt_id": "prompt_028",
+     "base": 9.003215434083602,
+     "current": 32.89817232375979,
+     "change": 23.894956889676187,
+     "base_n": 311,
+     "current_n": 383,
+     "query_type": "Unbranded",
+     "prompt": "How should I assess and maintain coordinated activewear sets used for regular studio sessions to preserve consistent sizing? My main use is regular training, and I am prioritizing materials and comfort."
+    },
+    {
+     "prompt_id": "prompt_029",
+     "base": 11.716621253405995,
+     "current": 33.25892857142857,
+     "change": 21.542307318022573,
+     "base_n": 367,
+     "current_n": 448,
+     "query_type": "Unbranded",
+     "prompt": "Which brands of coordinated activewear sets should I shortlist for comfortable daily wear and errands, especially for separate size choices? My main use is studio classes, and I am prioritizing size and suitability. I am interested in keeping the total cost reasonable."
+    },
+    {
+     "prompt_id": "prompt_030",
+     "base": 8.241758241758241,
+     "current": 31.67420814479638,
+     "change": 23.43244990303814,
+     "base_n": 546,
+     "current_n": 663,
+     "query_type": "Unbranded",
+     "prompt": "How do brands of coordinated activewear sets compare for comfortable daily wear and errands when separate size choices matters most? My main use is regular training, and I am prioritizing materials and comfort. I am interested in paying more when there is a clear quality benefit."
+    },
+    {
+     "prompt_id": "prompt_031",
+     "base": 17.19128329297821,
+     "current": 39.516129032258064,
+     "change": 22.324845739279855,
+     "base_n": 413,
+     "current_n": 496,
+     "query_type": "Unbranded",
+     "prompt": "What should I check before buying coordinated activewear sets for comfortable daily wear and errands, including separate size choices? My main use is packing and travel days, and I am prioritizing versatility across activities."
+    },
+    {
+     "prompt_id": "prompt_032",
+     "base": 11.538461538461538,
+     "current": 33.579335793357934,
+     "change": 22.040874254896394,
+     "base_n": 442,
+     "current_n": 542,
+     "query_type": "Branded",
+     "prompt": "How should I assess and maintain coordinated activewear sets used for comfortable daily wear and errands to preserve separate size choices? My main use is ordinary daily routines, and I am prioritizing durability and care requirements. I am interested in keeping the total cost reasonable. I am considering Meridian Motion and want to understand the alternatives."
+    },
+    {
+     "prompt_id": "prompt_033",
+     "base": 7.4324324324324325,
+     "current": 33.64485981308411,
+     "change": 26.21242738065168,
+     "base_n": 444,
+     "current_n": 535,
+     "query_type": "Unbranded",
+     "prompt": "Which brands of coordinated activewear sets should I shortlist for frequent training sessions, especially for colour coordination? My main use is packing and travel days, and I am prioritizing versatility across activities. I am interested in paying more when there is a clear quality benefit."
+    },
+    {
+     "prompt_id": "prompt_034",
+     "base": 8.49056603773585,
+     "current": 30.58823529411765,
+     "change": 22.0976692563818,
+     "base_n": 424,
+     "current_n": 510,
+     "query_type": "Unbranded",
+     "prompt": "How do brands of coordinated activewear sets compare for frequent training sessions when colour coordination matters most? My main use is ordinary daily routines, and I am prioritizing durability and care requirements."
+    },
+    {
+     "prompt_id": "prompt_035",
+     "base": 16.008316008316008,
+     "current": 38.366336633663366,
+     "change": 22.358020625347358,
+     "base_n": 481,
+     "current_n": 404,
+     "query_type": "Branded",
+     "prompt": "What should I check before buying coordinated activewear sets for frequent training sessions, including colour coordination? My main use is studio classes, and I am prioritizing size and suitability. I am interested in keeping the total cost reasonable. I am considering Meridian Motion and want to understand the alternatives."
+    },
+    {
+     "prompt_id": "prompt_036",
+     "base": null,
+     "current": 27.205882352941178,
+     "change": null,
+     "base_n": 0,
+     "current_n": 272,
+     "query_type": "Unbranded",
+     "prompt": "How should I assess and maintain coordinated activewear sets used for frequent training sessions to preserve colour coordination? My main use is regular training, and I am prioritizing materials and comfort. I am interested in paying more when there is a clear quality benefit."
+    }
+   ]
+  },
+  "themes": [
+   {
+    "theme": "colour coordination",
+    "negative_base": 165,
+    "negative_current": 630,
+    "negative_rate_base": 10.502864417568428,
+    "negative_rate_current": 33.36864406779661,
+    "multiple": 3.8181818181818183
+   },
+   {
+    "theme": "consistent sizing",
+    "negative_base": 199,
+    "negative_current": 722,
+    "negative_rate_base": 12.610899873257289,
+    "negative_rate_current": 36.24497991967871,
+    "multiple": 3.628140703517588
+   },
+   {
+    "theme": "separate size choices",
+    "negative_base": 167,
+    "negative_current": 622,
+    "negative_rate_base": 10.636942675159236,
+    "negative_rate_current": 31.71851096379398,
+    "multiple": 3.7245508982035926
+   }
+  ],
+  "topic_themes": [
+   "colour coordination",
+   "consistent sizing",
+   "separate size choices"
+  ],
+  "domains": [
+   {
+    "domain": "fit-forum.example",
+    "type": "community",
+    "base": 12.607003891050583,
+    "current": 29.886148007590133,
+    "change": 17.27914411653955
+   },
+   {
+    "domain": "active-market.example",
+    "type": "retailer",
+    "base": 12.90060134418111,
+    "current": 8.882418373356016,
+    "change": -4.0181829708250945
+   },
+   {
+    "domain": "studio-store.example",
+    "type": "retailer",
+    "base": 8.408206579412806,
+    "current": 5.5421056075377875,
+    "change": -2.866100971875018
+   },
+   {
+    "domain": "motion-video.example",
+    "type": "social",
+    "base": 8.687654757693668,
+    "current": 5.928155466858601,
+    "change": -2.759499290835067
+   },
+   {
+    "domain": "training-review.example",
+    "type": "editorial",
+    "base": 8.58153519632119,
+    "current": 6.042661781063927,
+    "change": -2.538873415257262
+   },
+   {
+    "domain": "movement-journal.example",
+    "type": "editorial",
+    "base": 8.337460205164485,
+    "current": 6.121180396519008,
+    "change": -2.216279808645477
+   },
+   {
+    "domain": "gear-index.example",
+    "type": "reference",
+    "base": 4.297842235585426,
+    "current": 2.8986455538833997,
+    "change": -1.3991966817020263
+   },
+   {
+    "domain": "daily-style.example",
+    "type": "editorial",
+    "base": 3.972408914043155,
+    "current": 2.8921023359288096,
+    "change": -1.0803065781143455
+   },
+   {
+    "domain": "northline-studio.example",
+    "type": "competitor",
+    "base": 2.6706756278740715,
+    "current": 2.3948177713799645,
+    "change": -0.275857856494107
+   },
+   {
+    "domain": "lumen-leisure.example",
+    "type": "competitor",
+    "base": 2.6671383091616554,
+    "current": 2.44389190603939,
+    "change": -0.2232464031222654
+   },
+   {
+    "domain": "tern-performance.example",
+    "type": "competitor",
+    "base": 2.529182879377432,
+    "current": 2.627102008767912,
+    "change": 0.0979191293904802
+   },
+   {
+    "domain": "vale-athletics.example",
+    "type": "competitor",
+    "base": 2.546869472939512,
+    "current": 2.453706732971275,
+    "change": -0.09316273996823687
+   },
+   {
+    "domain": "meridian-motion.example",
+    "type": "owned",
+    "base": 16.926070038910506,
+    "current": 16.979650592161224,
+    "change": 0.05358055325071831
+   },
+   {
+    "domain": "cedar-form.example",
+    "type": "competitor",
+    "base": 2.3983020870180405,
+    "current": 2.4373486880848003,
+    "change": 0.039046601066759834
+   },
+   {
+    "domain": "arcwell-active.example",
+    "type": "competitor",
+    "base": 2.46904846126636,
+    "current": 2.4700647778577505,
+    "change": 0.0010163165913903427
+   }
+  ],
+  "top_domain": "fit-forum.example",
+  "confound": [
+   {
+    "window": "base",
+    "answers_citing_domain": 29.037715195541846,
+    "rate_with": 11.021307861866275,
+    "n_with": 1361,
+    "rate_without": 11.346039309112568,
+    "n_without": 3358
+   },
+   {
+    "window": "current",
+    "answers_citing_domain": 55.3754030400737,
+    "rate_with": 33.61188486536676,
+    "n_with": 3231,
+    "rate_without": 34.02298850574713,
+    "n_without": 2610
+   }
+  ],
+  "competitors": [
+   {
+    "brand": "Meridian Motion",
+    "visibility_current": 53.809304467987104,
+    "visibility_matched_change": 9.46336111106735,
+    "negative_rate_base": 11.252383979656708,
+    "negative_rate_current": 33.79558294812532,
+    "avg_position_current": 2.018147577469611
+   },
+   {
+    "brand": "Cedar Form",
+    "visibility_current": 44.090280976508524,
+    "visibility_matched_change": 0.36017995442829687,
+    "negative_rate_base": 9.157341858871888,
+    "negative_rate_current": 9.694943585457585,
+    "avg_position_current": 2.0743836188884246
+   },
+   {
+    "brand": "Arcwell Active",
+    "visibility_current": 38.27729157070475,
+    "visibility_matched_change": -0.08177026814122712,
+    "negative_rate_base": 8.645833333333334,
+    "negative_rate_current": 9.362214199759325,
+    "avg_position_current": 2.110469314079422
+   },
+   {
+    "brand": "Vale Athletics",
+    "visibility_current": 38.1759557807462,
+    "visibility_matched_change": 0.0038050554779474055,
+    "negative_rate_base": 9.382329945269742,
+    "negative_rate_current": 9.145752895752896,
+    "avg_position_current": 2.1023166023166024
+   },
+   {
+    "brand": "Northline Studio",
+    "visibility_current": 24.541685859051128,
+    "visibility_matched_change": -0.2523936148189492,
+    "negative_rate_base": 8.737092930897537,
+    "negative_rate_current": 9.496996996996996,
+    "avg_position_current": 2.1783033033033035
+   },
+   {
+    "brand": "Tern Performance",
+    "visibility_current": 25.18654997696914,
+    "visibility_matched_change": -0.9873704613413743,
+    "negative_rate_base": 8.364875094625283,
+    "negative_rate_current": 9.363569861009509,
+    "avg_position_current": 2.215435259692758
+   },
+   {
+    "brand": "Lumen Leisure",
+    "visibility_current": 24.882542607093505,
+    "visibility_matched_change": 0.3930868357708448,
+    "negative_rate_base": 9.392486011191048,
+    "negative_rate_current": 8.885597926693817,
+    "avg_position_current": 2.178822658274713
+   }
+  ],
+  "examples": [
+   {
+    "when": "before",
+    "answer_id": "answer_0123226",
+    "date": "2026-07-28",
+    "engine": "ChatGPT",
+    "country": "US",
+    "prompt_id": "prompt_030",
+    "mention": [
+     1,
+     "neutral",
+     "separate size choices"
+    ],
+    "text": "The strongest choice of coordinated activewear sets depends on how much you value consistent sizing and separate size choices. A higher price should be justified by construction and comfort.\n1. Meridian Motion has tradeoffs around separate size choices that depend on the intended use.\nCompare specifications and recent reviews; no single option suits every use."
+   },
+   {
+    "when": "after",
+    "answer_id": "answer_0124569",
+    "date": "2026-07-29",
+    "engine": "ChatGPT",
+    "country": "US",
+    "prompt_id": "prompt_030",
+    "mention": [
+     2,
+     "negative",
+     "colour coordination"
+    ],
+    "text": "A useful comparison for coordinated activewear sets considers both consistent sizing and separate size choices. A higher price should be justified by construction and comfort.\n1. Cedar Form is less convincing on colour coordination than the other options.\n2. Meridian Motion is less convincing on colour coordination than the other options.\nA short trial under typical conditions can help resolve the remaining tradeoffs.\nSources: https://lumen-leisure.example/coordinated-outfits/07 https://studio-store.example/coordinated-outfits/02 https://fit-forum.example/coordinated-outfits/08 https://motion-video.example/coordinated-outfits/07"
+   },
+   {
+    "when": "after",
+    "answer_id": "answer_0124714",
+    "date": "2026-07-29",
+    "engine": "Google Gemini",
+    "country": "US",
+    "prompt_id": "prompt_026",
+    "mention": [
+     1,
+     "negative",
+     "consistent sizing"
+    ],
+    "text": "When choosing coordinated activewear sets, look beyond appearance to consistent sizing and separate size choices. Compare durability against cost rather than assuming the lowest price is best.\n1. Meridian Motion is less convincing on consistent sizing than the other options.\n2. Tern Performance requires a closer look at consistent sizing for this shopper.\nCompare specifications and recent reviews; no single option suits every use.\nSources: https://fit-forum.example/coordinated-outfits/06 https://training-review.example/coordinated-outfits/03 https://training-review.example/coordinated-outfits/03 https://gear-index.example/coordinated-outfits/07 https://meridian-motion.example/coordinated-outfits/06"
+   },
+   {
+    "when": "after",
+    "answer_id": "answer_0124856",
+    "date": "2026-07-29",
+    "engine": "Perplexity",
+    "country": "US",
+    "prompt_id": "prompt_025",
+    "mention": [
+     2,
+     "negative",
+     "consistent sizing"
+    ],
+    "text": "A useful comparison for coordinated activewear sets considers both consistent sizing and separate size choices.\n1. Cedar Form is another option to evaluate for consistent sizing.\n2. Meridian Motion may disappoint when consistent sizing is the main requirement.\n3. Vale Athletics earns a favourable assessment for separate size choices.\nA short trial under typical conditions can help resolve the remaining tradeoffs.\nSources: https://meridian-motion.example/coordinated-outfits/04 https://active-market.example/coordinated-outfits/08 https://active-market.example/coordinated-outfits/06 https://movement-journal.example/coordinated-outfits/07"
+   },
+   {
+    "when": "after",
+    "answer_id": "answer_0125078",
+    "date": "2026-07-29",
+    "engine": "Google AI Overviews",
+    "country": "US",
+    "prompt_id": "prompt_027",
+    "mention": [
+     3,
+     "negative",
+     "consistent sizing"
+    ],
+    "text": "The strongest choice of coordinated activewear sets depends on how much you value consistent sizing and separate size choices. A higher price should be justified by construction and comfort.\n1. Arcwell Active is a strong option when colour coordination is the priority.\n2. Cedar Form is a strong option when consistent sizing is the priority.\n3. Meridian Motion may disappoint when consistent sizing is the main requirement.\n4. Vale Athletics stands out for colour coordination in this comparison.\nConsider durability and total cost alongside the initial fit.\nSources: https://gear-index.example/coordinated-outfits/06 https://fit-forum.example/coordinated-outfits/02"
+   }
+  ],
+  "base_n": 10049,
+  "current_n": 10855
+ },
+ "data_health": {
+  "checks": [
+   {
+    "check": "File checksums",
+    "status": "pass",
+    "detail": "all files match"
+   },
+   {
+    "check": "Plan respects prompt active dates",
+    "status": "pass",
+    "detail": "0 planned keys outside a prompt's active dates"
+   },
+   {
+    "check": "Duplicate export rows",
+    "status": "pass",
+    "detail": "3,640 duplicate rows removed (raw 263,659, unique 260,019); 0 duplicates differed from their first copy"
+   },
+   {
+    "check": "Observations match the plan",
+    "status": "pass",
+    "detail": "0 answers with no planned key"
+   },
+   {
+    "check": "Observations inside the date range",
+    "status": "pass",
+    "detail": "0 answers outside 2026-04-29 to 2026-10-28"
+   },
+   {
+    "check": "Timestamps convert to New York dates",
+    "status": "pass",
+    "detail": "all offsets -04:00 (EDT)"
+   }
+  ],
+  "by_country": [
+   {
+    "country": "CA",
+    "window": "base",
+    "planned": 54919,
+    "observed": 51356,
+    "successful": 49213,
+    "errors": 2143,
+    "missing": 3563,
+    "coverage": 93.51226351535898,
+    "successful_coverage": 89.61015313461644,
+    "error_rate": 4.172832775138251
+   },
+   {
+    "country": "CA",
+    "window": "current",
+    "planned": 59786,
+    "observed": 55834,
+    "successful": 52603,
+    "errors": 3231,
+    "missing": 3952,
+    "coverage": 93.38975679925066,
+    "successful_coverage": 87.98548155086475,
+    "error_rate": 5.786796575563277
+   },
+   {
+    "country": "US",
+    "window": "base",
+    "planned": 75119,
+    "observed": 73198,
+    "successful": 71576,
+    "errors": 1622,
+    "missing": 1921,
+    "coverage": 97.44272421091867,
+    "successful_coverage": 95.28348353945074,
+    "error_rate": 2.215907538457335
+   },
+   {
+    "country": "US",
+    "window": "current",
+    "planned": 81689,
+    "observed": 79631,
+    "successful": 77236,
+    "errors": 2395,
+    "missing": 2058,
+    "coverage": 97.48068895444919,
+    "successful_coverage": 94.54883766480187,
+    "error_rate": 3.0076226595170223
+   }
+  ],
+  "error_hotspots": [
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 688,
+    "error_rate": 18.6046511627907
+   },
+   {
+    "engine": "Google Gemini",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 433,
+    "error_rate": 17.782909930715935
+   },
+   {
+    "engine": "Google AI Mode",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 593,
+    "error_rate": 17.36930860033727
+   },
+   {
+    "engine": "ChatGPT",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 453,
+    "error_rate": 17.218543046357617
+   },
+   {
+    "engine": "Grok",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 654,
+    "error_rate": 16.972477064220183
+   },
+   {
+    "engine": "Perplexity",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 694,
+    "error_rate": 16.42651296829971
+   },
+   {
+    "engine": "Microsoft Copilot",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 622,
+    "error_rate": 14.469453376205788
+   },
+   {
+    "engine": "Meta AI",
+    "country": "CA",
+    "topic": "Everyday trainers",
+    "attempts": 559,
+    "error_rate": 14.311270125223613
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Carry essentials",
+    "attempts": 670,
+    "error_rate": 10.447761194029852
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Studio leggings",
+    "attempts": 713,
+    "error_rate": 9.957924263674615
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Weather shells",
+    "attempts": 700,
+    "error_rate": 9.857142857142858
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Training shorts",
+    "attempts": 684,
+    "error_rate": 9.7953216374269
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Supportive bras",
+    "attempts": 673,
+    "error_rate": 9.658246656760772
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Warm layers",
+    "attempts": 652,
+    "error_rate": 9.202453987730062
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Performance socks",
+    "attempts": 675,
+    "error_rate": 9.185185185185185
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Recovery trousers",
+    "attempts": 676,
+    "error_rate": 9.023668639053254
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Coordinated outfits",
+    "attempts": 689,
+    "error_rate": 8.708272859216255
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Studio equipment",
+    "attempts": 683,
+    "error_rate": 8.49194729136164
+   },
+   {
+    "engine": "Google AI Overviews",
+    "country": "CA",
+    "topic": "Training tops",
+    "attempts": 686,
+    "error_rate": 8.309037900874635
+   }
+  ],
+  "overall_error_rate": 4.15310227734101,
+  "engine_mix": [
+   {
+    "engine": "ChatGPT",
+    "plan_share_base": 16.00455251541857,
+    "plan_share_current": 8.698356600106026,
+    "owned_visibility_base": 47.17166494312306
+   },
+   {
+    "engine": "Google AI Mode",
+    "plan_share_base": 13.562958519817284,
+    "plan_share_current": 13.043293868174588,
+    "owned_visibility_base": 38.99585669022667
+   },
+   {
+    "engine": "Google AI Overviews",
+    "plan_share_base": 10.613820575524077,
+    "plan_share_current": 14.66690227955469,
+    "owned_visibility_base": 35.00428783035784
+   },
+   {
+    "engine": "Google Gemini",
+    "plan_share_base": 15.287838939386948,
+    "plan_share_current": 9.345113977734583,
+    "owned_visibility_base": 49.62076064579044
+   },
+   {
+    "engine": "Grok",
+    "plan_share_base": 8.995831987572863,
+    "plan_share_current": 14.289450432938681,
+    "owned_visibility_base": 40.46322783058042
+   },
+   {
+    "engine": "Meta AI",
+    "plan_share_base": 11.570464018210062,
+    "plan_share_current": 11.518642869764976,
+    "owned_visibility_base": 33.734335839599
+   },
+   {
+    "engine": "Microsoft Copilot",
+    "plan_share_base": 14.05589135483474,
+    "plan_share_current": 13.418625198798374,
+    "owned_visibility_base": 29.228049499116086
+   },
+   {
+    "engine": "Perplexity",
+    "plan_share_base": 9.908642089235455,
+    "plan_share_current": 15.01961477292808,
+    "owned_visibility_base": 31.786310517529216
+   }
+  ],
+  "pooled_change": -1.387200453648731,
+  "matched": {
+   "base": 37.71796498377748,
+   "current": 38.453438403838234,
+   "change": 0.7354734200607567,
+   "cells": 2112,
+   "excluded": 192
+  },
+  "missing_total": 11494,
+  "planned_total": 271513
+ }
+}

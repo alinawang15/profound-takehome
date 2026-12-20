@@ -1,0 +1,816 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.aeo { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.aeo h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.aeo h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.aeo .lede { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 70ch; }
+.aeo .takeaway { margin: 0 0 var(--cds-gap-lg); max-width: 75ch; font-size: var(--cds-font-size-body); }
+.aeo .muted { color: var(--color-fg-muted); }
+.aeo .small { font-size: var(--cds-font-size-caption); }
+.aeo .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: flex-end; margin-bottom: var(--cds-gap-lg); }
+.aeo .filters label { display: flex; flex-direction: column; gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo .btn { font: inherit; font-size: var(--cds-font-size-caption); background: var(--color-panel); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 10px; cursor: pointer; }
+.aeo .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.aeo .section { margin-bottom: var(--cds-gap-xl); }
+.aeo .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.aeo .tile .label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 4px; }
+.aeo .tile .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.aeo .tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.aeo .good { color: var(--color-ok); }
+.aeo .bad { color: var(--color-bad); }
+.aeo .flat { color: var(--color-fg-muted); }
+.aeo .tablewrap { overflow-x: auto; }
+.aeo table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.aeo th, .aeo td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.aeo th:first-child, .aeo td:first-child, .aeo td.l, .aeo th.l { text-align: left; }
+.aeo th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+.aeo tr.own td { font-weight: var(--cds-font-weight-medium); }
+.aeo .why { white-space: normal; min-width: 220px; text-align: left; }
+.aeo .chartbox { position: relative; min-height: 300px; }
+.aeo .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.aeo .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.aeo .axis path, .aeo .axis line { stroke: var(--cds-chart-axis); }
+.aeo .grid line { stroke: var(--cds-chart-grid); }
+.aeo .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: var(--cds-gap-sm); }
+.aeo .legend button { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 0; color: var(--color-fg); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; }
+.aeo .legend button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.aeo .legend button[aria-pressed="true"] { text-decoration: underline; }
+.aeo .sw { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.aeo .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.aeo details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.aeo details li { margin-bottom: 4px; }
+.aeo .rank { display: inline-block; min-width: 1.5em; color: var(--color-fg-muted); }
+.aeo .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-md); align-items: start; }
+.aeo .issuelist { display: flex; flex-direction: column; gap: 2px; min-height: 200px; }
+.aeo .irow { display: grid; grid-template-columns: minmax(110px, 9em) 1fr 3.2em; gap: 4px 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--color-fg); background: none; border: 0; border-radius: var(--cds-radius); padding: 6px 6px; cursor: pointer; }
+.aeo .irow:hover { background: var(--color-bg); }
+.aeo .irow:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.aeo .irow[aria-pressed="true"] { background: var(--color-bg); box-shadow: inset 3px 0 0 var(--color-fg); }
+.aeo .irow .nm { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.aeo .irow .track { height: 10px; border-radius: 5px; background: var(--cds-chart-grid); overflow: hidden; }
+.aeo .irow .bar { height: 100%; border-radius: 5px; }
+.aeo .irow .sc { font-size: var(--cds-font-size-caption); text-align: right; font-variant-numeric: tabular-nums; }
+.aeo .irow .wy { grid-column: 1 / -1; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo .ikey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.aeo .ikey i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.aeo .chartbox.focus { min-height: 240px; margin-bottom: var(--cds-gap-md); }
+.aeo .tiles.mini { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-sm); }
+.aeo .tiles.mini .tile { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); }
+.aeo .tiles.mini .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+.aeo .tiles.mini .label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo .tiles.mini .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo .shade { fill: var(--color-bg); }
+.aeo .shade-lbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="aeo">
+  <h1 id="title">Meridian Motion: AI answer visibility</h1>
+  <p class="lede">How eight AI engines describe Meridian Motion for 144 tracked shopping questions in the US and Canada, compared across two time windows. Pick a topic on the left to see it in detail. All companies and observations are synthetic.</p>
+  <p class="takeaway" id="takeaway">The topic that moved most against Meridian Motion is <b data-draw="tk_issue" data-source="issues" data-field="topic" data-row="0">—</b>. Across all questions in scope, Meridian Motion appeared in <b data-draw="tk_vis" data-source="kpi" data-field="vis" data-where="scope=Current">—</b> of successful answers in the current window, and like for like its visibility <span data-draw="tk_dir">—</span> by <b data-draw="tk_md" data-source="matched" data-field="delta_abs" data-row="0">—</b>.</p>
+
+  <div class="filters" id="filters">
+    <label>Baseline window
+      <select class="dash-select" id="f-base" aria-label="Baseline window">
+        <option value="P1">Period 1 (Apr 29 – Jul 28)</option>
+        <option value="P2">Period 2 (Jul 29 – Oct 28)</option>
+        <option value="M1">Month 1 (Apr 29 – May 28)</option>
+        <option value="M2">Month 2 (May 29 – Jun 28)</option>
+        <option value="M3">Month 3 (Jun 29 – Jul 28)</option>
+        <option value="M4">Month 4 (Jul 29 – Aug 28)</option>
+        <option value="M5">Month 5 (Aug 29 – Sep 28)</option>
+        <option value="M6">Month 6 (Sep 29 – Oct 28)</option>
+      </select>
+    </label>
+    <label>Current window
+      <select class="dash-select" id="f-cur" aria-label="Current window">
+        <option value="P1">Period 1 (Apr 29 – Jul 28)</option>
+        <option value="P2">Period 2 (Jul 29 – Oct 28)</option>
+        <option value="M1">Month 1 (Apr 29 – May 28)</option>
+        <option value="M2">Month 2 (May 29 – Jun 28)</option>
+        <option value="M3">Month 3 (Jun 29 – Jul 28)</option>
+        <option value="M4">Month 4 (Jul 29 – Aug 28)</option>
+        <option value="M5">Month 5 (Aug 29 – Sep 28)</option>
+        <option value="M6">Month 6 (Sep 29 – Oct 28)</option>
+      </select>
+    </label>
+    <label>Engine
+      <select class="dash-select" data-draw="f_engine" data-source="cube" aria-label="Engine"></select>
+    </label>
+    <label>Country
+      <select class="dash-select" id="f-country" aria-label="Country">
+        <option value="">US and Canada</option>
+        <option value="US">US</option>
+        <option value="CA">Canada</option>
+      </select>
+    </label>
+    <label>Query type
+      <select class="dash-select" id="f-qt" aria-label="Query type">
+        <option value="">Branded and unbranded</option>
+        <option value="Branded">Branded (names Meridian Motion)</option>
+        <option value="Unbranded">Unbranded</option>
+      </select>
+    </label>
+    <label>Topic
+      <select class="dash-select" data-draw="f_topic" data-source="cube" aria-label="Topic"></select>
+    </label>
+    <button class="btn" id="f-reset" type="button">Reset filters</button>
+  </div>
+
+  <div class="section split" id="look">
+    <div class="card" id="issues-card" data-embeddable>
+      <h2>Where to look this week</h2>
+      <p class="muted small">Topics ranked by the largest move against Meridian Motion, in percentage points: visibility lost like for like, a rise in negative mentions, or a drop in answers citing its own site. Select a topic to focus the page on it.</p>
+      <div class="issuelist" data-draw="issue_bars" data-source="issues"></div>
+    </div>
+
+    <div class="card" id="focus-card" data-embeddable>
+      <h2><span data-draw="focus_title">—</span>, month by month</h2>
+      <p class="muted small">Meridian Motion in each monthly window with the current filters. Shaded months are the baseline and current windows.</p>
+      <div class="chartbox focus" data-draw="focus_chart" data-source="monthly_owned"></div>
+      <div class="tiles mini">
+        <div class="tile" id="tile-vis">
+          <div class="label">Visibility</div>
+          <div class="big" data-draw="k" data-k="vis" data-source="kpi" data-field="vis" data-where="scope=Current">—</div>
+          <div class="sub">was <span data-draw="kb" data-k="vis" data-source="kpi" data-field="vis" data-where="scope=Baseline">—</span> · like for like <span data-draw="mtd" data-source="matched" data-field="delta" data-row="0">—</span></div>
+        </div>
+        <div class="tile" id="tile-neg">
+          <div class="label">Negative share of mentions</div>
+          <div class="big" data-draw="k" data-k="neg_rate" data-source="kpi" data-field="neg_rate" data-where="scope=Current">—</div>
+          <div class="sub">was <span data-draw="kb" data-k="neg_rate" data-source="kpi" data-field="neg_rate" data-where="scope=Baseline">—</span> · <span data-draw="kd" data-k="neg_rate" data-good="down" data-source="kpi" data-field="neg_rate" data-where="scope=Change">—</span></div>
+        </div>
+        <div class="tile" id="tile-cite">
+          <div class="label">Answers citing its own site</div>
+          <div class="big" data-draw="k" data-k="owned_cov" data-source="kpi" data-field="owned_cov" data-where="scope=Current">—</div>
+          <div class="sub">was <span data-draw="kb" data-k="owned_cov" data-source="kpi" data-field="owned_cov" data-where="scope=Baseline">—</span> · <span data-draw="kd" data-k="owned_cov" data-good="up" data-source="kpi" data-field="owned_cov" data-where="scope=Change">—</span></div>
+        </div>
+        <div class="tile" id="tile-sov">
+          <div class="label">Share of voice · avg position</div>
+          <div class="big"><span data-draw="k" data-k="sov" data-source="kpi" data-field="sov" data-where="scope=Current">—</span> · <span data-draw="k" data-k="avg_pos" data-source="kpi" data-field="avg_pos" data-where="scope=Current">—</span></div>
+          <div class="sub">first in <span data-draw="k" data-k="first_rate" data-source="kpi" data-field="first_rate" data-where="scope=Current">—</span> of answers · net sentiment <span data-draw="k" data-k="net" data-source="kpi" data-field="net" data-where="scope=Current">—</span></div>
+        </div>
+      </div>
+      <p class="muted small" id="pooled-note">Visibility "was" compares all answers in each window; like for like compares the same question, engine and country in both, which removes changes in how often each engine was collected.</p>
+    </div>
+  </div>
+
+  <div class="section card" id="brands-card" data-embeddable>
+    <h2>Brands in this scope</h2>
+    <p class="muted small">Current window, with change from the baseline, for the topic and filters selected above. A rise in negative share for Meridian Motion alone points to something about Meridian, not the topic.</p>
+    <div class="tablewrap">
+      <table data-source="brands" data-row-key="brand" aria-label="Brand metrics">
+        <thead><tr>
+          <th data-field="brand">Brand</th>
+          <th data-field="vis_c">Visibility</th>
+          <th data-field="vis_d">Change (pooled)</th>
+          <th data-field="matched_d">Change (like for like)</th>
+          <th data-field="sov_c">Share of voice</th>
+          <th data-field="avgpos_c">Avg position</th>
+          <th data-field="first_c">First position</th>
+          <th data-field="firstcond_c">First when named</th>
+          <th data-field="neg_c">Negative</th>
+          <th data-field="net_c">Net sentiment</th>
+          <th data-field="cite_c">Own-site cited</th>
+        </tr></thead>
+        <tbody data-draw="brands_tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section card" id="trend-card" data-embeddable>
+    <h2>Visibility by month, all brands</h2>
+    <p class="muted small">Share of successful answers naming each brand, by monthly window. Pick a name to highlight its line.</p>
+    <div class="chartbox" data-draw="trend" data-source="trend"></div>
+  </div>
+
+  <div class="section two" id="sources-sec">
+    <div class="card" id="srctype-card" data-embeddable>
+      <h2>Where citations come from</h2>
+      <p class="muted small">Share of all citation references by source type, baseline vs current. Repeated URLs in one answer count each time.</p>
+      <div class="chartbox" data-draw="srctype" data-source="source_types"></div>
+    </div>
+    <div class="card" id="domains-card" data-embeddable>
+      <h2>Cited domains</h2>
+      <p class="muted small">Share of citation references by domain. A domain that jumps in one topic is a lead to read, not a cause.</p>
+      <div class="tablewrap">
+        <table data-source="domains" data-row-key="domain" aria-label="Cited domains">
+          <thead><tr>
+            <th data-field="domain">Domain</th>
+            <th data-field="type" class="l">Type</th>
+            <th data-field="share_b">Baseline</th>
+            <th data-field="share_c">Current</th>
+            <th data-field="delta">Change</th>
+          </tr></thead>
+          <tbody data-draw="domains_tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section card" id="health-card" data-embeddable>
+    <h2>Collection health, current window</h2>
+    <p class="muted small">Missing collections were planned but never recorded; errors were attempted but failed. Neither means the brand was absent. Coverage is shown by engine and country for the selected topic and query type.</p>
+    <div class="tablewrap">
+      <table data-source="health" data-row-key="engine,country" aria-label="Collection health by engine and country">
+        <thead><tr>
+          <th data-field="engine">Engine</th>
+          <th data-field="country" class="l">Country</th>
+          <th data-field="planned">Planned</th>
+          <th data-field="observed">Observed</th>
+          <th data-field="missing">Missing</th>
+          <th data-field="coverage">Coverage</th>
+          <th data-field="error_rate">Error rate</th>
+          <th data-field="error_b">Baseline error rate</th>
+        </tr></thead>
+        <tbody data-draw="health_tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <details class="section" id="definitions">
+    <summary>Metric definitions and how this is built</summary>
+    <ul class="small">
+      <li><b>Visibility</b>: successful answers naming the brand ÷ all successful answers. A brand counts once per answer. Errors are left out.</li>
+      <li><b>Like-for-like change</b>: the mean of visibility across question × engine × country cells that have at least one successful answer in both windows, each cell weighted equally. It removes changes in the collection mix, not missing data within a cell.</li>
+      <li><b>Share of voice</b>: the brand's mentions ÷ all mentions of the seven tracked brands. Answers with no mentions are left out.</li>
+      <li><b>Average position</b>: mean list position over answers naming the brand. First position rate uses all successful answers; first when named uses only answers naming the brand.</li>
+      <li><b>Sentiment</b>: positive, neutral and negative shares of the brand's mentions, from the export's annotations. Net sentiment is positive minus negative, in percentage points. These are not customer satisfaction scores.</li>
+      <li><b>Citations</b>: references count every cited URL, repeats included. Own-site cited is the share of successful answers citing the brand's own domain at least once.</li>
+      <li><b>Coverage</b>: observed attempts ÷ planned collections. Error rate: failed attempts ÷ observed attempts.</li>
+      <li><b>Changes</b> are in percentage points (pp). A dash means the denominator is zero, so the value is unavailable, not zero.</li>
+      <li><b>Data</b>: the export is deduplicated by answer ID (3,640 duplicate rows removed), assigned to America/New_York dates, and summed per month, engine, country and question by build_cube.py, which Sources shows in full. To refresh, run it on a new export and replace the attached file.</li>
+      <li><b>Limits</b>: this is repeated collection of chosen questions, not search demand. It cannot show causes, traffic, sales or statistical significance.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.AEO = (function () {
+  const BRANDS = ['Meridian Motion', 'Cedar Form', 'Arcwell Active', 'Vale Athletics', 'Northline Studio', 'Tern Performance', 'Lumen Leisure'];
+  const DOMAINS = [
+    ['meridian-motion.example', 'owned'], ['cedar-form.example', 'competitor'], ['arcwell-active.example', 'competitor'],
+    ['vale-athletics.example', 'competitor'], ['northline-studio.example', 'competitor'], ['tern-performance.example', 'competitor'],
+    ['lumen-leisure.example', 'competitor'], ['movement-journal.example', 'editorial'], ['training-review.example', 'editorial'],
+    ['daily-style.example', 'editorial'], ['fit-forum.example', 'community'], ['motion-video.example', 'social'],
+    ['active-market.example', 'retailer'], ['studio-store.example', 'retailer'], ['gear-index.example', 'reference']];
+  const WINDOWS = ['Apr 29 – May 28', 'May 29 – Jun 28', 'Jun 29 – Jul 28', 'Jul 29 – Aug 28', 'Aug 29 – Sep 28', 'Sep 29 – Oct 28'];
+  const DIMS = new Set(['month', 'engine', 'country', 'prompt_id', 'topic', 'query_type', 'budget', 'use_case', 'need', 'intent']);
+  const pct = (n, d) => (d ? (100 * n) / d : null);
+  const months = (code) => (code === 'P1' ? [1, 2, 3] : code === 'P2' ? [4, 5, 6] : [Number(String(code).slice(1))]);
+  const params = (p) => ({ base: p.base || 'P1', cur: p.cur || 'P2', engine: p.engine || '', country: p.country || '', qt: p.qt || '', topic: p.topic || '' });
+  function keep(r, p, opts) {
+    opts = opts || {};
+    if (p.engine && r.engine !== p.engine) return false;
+    if (p.country && r.country !== p.country) return false;
+    if (p.qt && r.query_type !== p.qt) return false;
+    if (!opts.allTopics && p.topic && r.topic !== p.topic) return false;
+    return true;
+  }
+  function sum(rows) {
+    const t = {};
+    for (const r of rows) for (const k in r) if (!DIMS.has(k)) t[k] = (t[k] || 0) + r[k];
+    return t;
+  }
+  function brandStats(t, i) {
+    const m = t['m_' + i] || 0, pos = t['pos_' + i] || 0, neg = t['neg_' + i] || 0;
+    const posr = pct(pos, m), negr = pct(neg, m);
+    return {
+      vis: pct(m, t.success || 0), sov: pct(m, t.total_mentions || 0),
+      avg_pos: m ? t['possum_' + i] / m : null,
+      first_rate: pct(t['first_' + i] || 0, t.success || 0), first_cond: pct(t['first_' + i] || 0, m),
+      pos_rate: posr, neg_rate: negr, neu_rate: m ? 100 - posr - negr : null, net: m ? posr - negr : null,
+      cite: pct(t['citedans_' + i] || 0, t.success || 0)
+    };
+  }
+  function matched(rows, mb, mc, i) {
+    const cells = new Map();
+    for (const r of rows) {
+      const inB = mb.includes(r.month), inC = mc.includes(r.month);
+      if (!inB && !inC) continue;
+      const k = r.prompt_id + '|' + r.engine + '|' + r.country;
+      let c = cells.get(k); if (!c) { c = [0, 0, 0, 0]; cells.set(k, c); }
+      if (inB) { c[0] += r.success; c[1] += r['m_' + i]; }
+      if (inC) { c[2] += r.success; c[3] += r['m_' + i]; }
+    }
+    let n = 0, sb = 0, sc = 0;
+    for (const c of cells.values()) if (c[0] && c[2]) { n++; sb += c[1] / c[0]; sc += c[3] / c[2]; }
+    if (!n) return { p1: null, p2: null, delta: null, cells: 0, excluded: cells.size };
+    return { p1: (100 * sb) / n, p2: (100 * sc) / n, delta: (100 * (sc - sb)) / n, cells: n, excluded: cells.size - n };
+  }
+  return { BRANDS, DOMAINS, WINDOWS, pct, months, params, keep, sum, brandStats, matched };
+})();
+
+window.AEOfmt = {
+  pct: (v) => (v == null ? '—' : d3.format('.1f')(v) + '%'),
+  pp: (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '-' : '±') + d3.format('.1f')(Math.abs(v)) + ' pp'),
+  num: (v, f) => (v == null ? '—' : d3.format(f || ',')(v)),
+  tone: (v, good) => (v == null || Math.abs(v) < 0.5 ? 'flat' : (v > 0) === (good === 'up') ? 'good' : 'bad')
+};
+
+dash.loader('cube', {
+  description: 'Turns the file\'s column list and row arrays into one row object per month, engine, country and question.',
+  fn: ({ answer }) => {
+    const cols = answer.columns;
+    const data = answer.rows.map((r) => { const o = {}; cols.forEach((c, i) => { o[c] = r[i]; }); return o; });
+    return { data, columns: cols, meta: answer.meta };
+  }
+});
+
+dash.calc('kpi', {
+  inputs: ['cube'], title: 'Meridian Motion headline metrics',
+  description: 'Data dictionary metrics for Meridian Motion in the baseline and current windows, with the current filters, and the change between them.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const mb = A.months(p.base), mc = A.months(p.cur);
+    const one = (ms) => {
+      const rows = cube.filter((r) => ms.includes(r.month) && A.keep(r, p));
+      const t = A.sum(rows), b = A.brandStats(t, 1);
+      const eng = d3.rollups(rows, (v) => [d3.sum(v, (r) => r.owned_refs), d3.sum(v, (r) => r.cit_refs)], (r) => r.engine).filter(([, x]) => x[1] > 0);
+      return {
+        planned: t.planned || 0, observed: t.observed || 0, success: t.success || 0, errors: t.errors || 0,
+        missing: (t.planned || 0) - (t.observed || 0),
+        coverage: A.pct(t.observed || 0, t.planned || 0), success_cov: A.pct(t.success || 0, t.planned || 0), error_rate: A.pct(t.errors || 0, t.observed || 0),
+        vis: b.vis, sov: b.sov, avg_pos: b.avg_pos, first_rate: b.first_rate, first_cond: b.first_cond,
+        pos_rate: b.pos_rate, neu_rate: b.neu_rate, neg_rate: b.neg_rate, net: b.net,
+        cit_refs: t.cit_refs || 0, uniq_occ: t.uniq_occ || 0,
+        owned_cov: A.pct(t.owned_cited || 0, t.success || 0), owned_ref_share: A.pct(t.owned_refs || 0, t.cit_refs || 0),
+        any_cov: A.pct(t.any_cited || 0, t.success || 0),
+        eng_bal_owned_share: eng.length ? d3.mean(eng, ([, x]) => (100 * x[0]) / x[1]) : null, engines_contributing: eng.length
+      };
+    };
+    const B = one(mb), C = one(mc), D = {};
+    for (const k in C) D[k] = C[k] == null || B[k] == null ? null : C[k] - B[k];
+    return [{ scope: 'Baseline', ...B }, { scope: 'Current', ...C }, { scope: 'Change', ...D }];
+  }
+});
+
+dash.calc('matched', {
+  inputs: ['cube'], title: 'Meridian Motion visibility, like for like',
+  description: 'Mean visibility over question × engine × country cells with successful answers in both windows, each cell weighted equally.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const m = A.matched(cube.filter((r) => A.keep(r, p)), A.months(p.base), A.months(p.cur), 1);
+    return [{ ...m, delta_abs: m.delta == null ? null : Math.abs(m.delta) }];
+  }
+});
+
+dash.calc('brands', {
+  inputs: ['cube'], title: 'Brand comparison',
+  description: 'Visibility, share of voice, position, sentiment and own-site citation for all seven brands in the current window, with change from the baseline.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const mb = A.months(p.base), mc = A.months(p.cur);
+    const rows = cube.filter((r) => A.keep(r, p));
+    const tb = A.sum(rows.filter((r) => mb.includes(r.month))), tc = A.sum(rows.filter((r) => mc.includes(r.month)));
+    return A.BRANDS.map((brand, j) => {
+      const i = j + 1, b = A.brandStats(tb, i), c = A.brandStats(tc, i), m = A.matched(rows, mb, mc, i);
+      return {
+        brand, owned: i === 1, vis_c: c.vis, vis_b: b.vis, vis_d: c.vis == null || b.vis == null ? null : c.vis - b.vis, matched_d: m.delta,
+        sov_c: c.sov, avgpos_c: c.avg_pos, first_c: c.first_rate, firstcond_c: c.first_cond, neg_c: c.neg_rate, net_c: c.net, cite_c: c.cite
+      };
+    });
+  }
+});
+
+dash.calc('trend', {
+  inputs: ['cube'], title: 'Visibility by month and brand',
+  description: 'Each brand\'s visibility in each monthly window, with the current engine, country, query type and topic filters.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const out = [];
+    for (let mo = 1; mo <= 6; mo++) {
+      const t = A.sum(cube.filter((r) => r.month === mo && A.keep(r, p)));
+      A.BRANDS.forEach((brand, j) => out.push({ month: mo, brand, vis: A.pct(t['m_' + (j + 1)] || 0, t.success || 0), answers: t.success || 0 }));
+    }
+    return out;
+  }
+});
+
+dash.calc('issues', {
+  inputs: ['cube'], title: 'Topics ranked for investigation',
+  description: 'Per topic: Meridian Motion\'s like-for-like visibility change, negative mention change and own-site citation change; score is the largest adverse move in pp.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const mb = A.months(p.base), mc = A.months(p.cur);
+    const rows = cube.filter((r) => A.keep(r, p, { allTopics: true }));
+    const out = [];
+    for (const [topic, rs] of d3.groups(rows, (r) => r.topic)) {
+      const tb = A.sum(rs.filter((r) => mb.includes(r.month))), tc = A.sum(rs.filter((r) => mc.includes(r.month)));
+      if (!tc.success || !tb.success) continue;
+      const b = A.brandStats(tb, 1), c = A.brandStats(tc, 1), m = A.matched(rs, mb, mc, 1);
+      const neg_d = c.neg_rate == null || b.neg_rate == null ? null : c.neg_rate - b.neg_rate;
+      const cite_d = A.pct(tc.owned_cited, tc.success) - A.pct(tb.owned_cited, tb.success);
+      let gainer = null, gain = -Infinity;
+      for (let i = 2; i <= 7; i++) { const g = A.matched(rs, mb, mc, i).delta; if (g != null && g > gain) { gain = g; gainer = A.BRANDS[i - 1]; } }
+      const err_c = A.pct(tc.errors || 0, tc.observed || 0);
+      const moves = [];
+      if (m.delta != null && m.delta <= -3) moves.push('visibility down ' + d3.format('.1f')(-m.delta) + ' pp like for like');
+      if (neg_d != null && neg_d >= 3) moves.push('negative mentions up ' + d3.format('.1f')(neg_d) + ' pp');
+      if (cite_d <= -3) moves.push('own-site citations down ' + d3.format('.1f')(-cite_d) + ' pp');
+      if (gain >= 5) moves.push(gainer + ' up ' + d3.format('.1f')(gain) + ' pp');
+      if (err_c != null && err_c >= 8) moves.push('high error rate: check collection');
+      if (m.cells < 10) moves.push('few comparable cells');
+      const score = Math.max(m.delta == null ? 0 : -m.delta, neg_d == null ? 0 : neg_d, -cite_d, 0);
+      out.push({
+        topic, score, vis_c: c.vis, matched_d: m.delta, cells: m.cells, neg_b: b.neg_rate, neg_c: c.neg_rate, neg_d,
+        cite_b: A.pct(tb.owned_cited, tb.success), cite_c: A.pct(tc.owned_cited, tc.success), cite_d,
+        gainer: gain > 0 ? gainer : null, gainer_d: gain > 0 ? gain : null, err_c, n_c: tc.success,
+        why: moves.length ? moves.join('; ') : 'no large move'
+      });
+    }
+    return out.sort((a, b) => b.score - a.score);
+  }
+});
+
+dash.calc('source_types', {
+  inputs: ['cube'], title: 'Citation references by source type',
+  description: 'Share of all citation references by source type in the baseline and current windows, with the current filters.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const tb = A.sum(cube.filter((r) => A.months(p.base).includes(r.month) && A.keep(r, p)));
+    const tc = A.sum(cube.filter((r) => A.months(p.cur).includes(r.month) && A.keep(r, p)));
+    const types = ['owned', 'competitor', 'retailer', 'editorial', 'community', 'social', 'reference'];
+    return types.map((type) => {
+      const cols = A.DOMAINS.map((d, i) => (d[1] === type ? 'd_' + (i + 1) : null)).filter(Boolean);
+      const sb = A.pct(d3.sum(cols, (c) => tb[c] || 0), tb.cit_refs || 0), sc = A.pct(d3.sum(cols, (c) => tc[c] || 0), tc.cit_refs || 0);
+      return { type, share_b: sb, share_c: sc, delta: sb == null || sc == null ? null : sc - sb };
+    });
+  }
+});
+
+dash.calc('domains', {
+  inputs: ['cube'], title: 'Citation references by domain',
+  description: 'Share of all citation references by cited domain in the baseline and current windows, with the current filters.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const tb = A.sum(cube.filter((r) => A.months(p.base).includes(r.month) && A.keep(r, p)));
+    const tc = A.sum(cube.filter((r) => A.months(p.cur).includes(r.month) && A.keep(r, p)));
+    return A.DOMAINS.map(([domain, type], i) => {
+      const sb = A.pct(tb['d_' + (i + 1)] || 0, tb.cit_refs || 0), sc = A.pct(tc['d_' + (i + 1)] || 0, tc.cit_refs || 0);
+      return { domain, type, share_b: sb, share_c: sc, delta: sb == null || sc == null ? null : sc - sb };
+    }).sort((a, b) => (b.share_c || 0) - (a.share_c || 0));
+  }
+});
+
+dash.calc('health', {
+  inputs: ['cube'], title: 'Collection health by engine and country',
+  description: 'Planned, observed and missing collections, coverage and error rate in the current window, with the baseline error rate. Ignores the engine and country filters.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const q = { ...p, engine: '', country: '' };
+    const out = [];
+    for (const [k, rs] of d3.groups(cube.filter((r) => A.keep(r, q)), (r) => r.engine + '|' + r.country)) {
+      const [engine, country] = k.split('|');
+      const tc = A.sum(rs.filter((r) => A.months(p.cur).includes(r.month))), tb = A.sum(rs.filter((r) => A.months(p.base).includes(r.month)));
+      out.push({
+        engine, country, planned: tc.planned || 0, observed: tc.observed || 0, missing: (tc.planned || 0) - (tc.observed || 0),
+        coverage: A.pct(tc.observed || 0, tc.planned || 0), error_rate: A.pct(tc.errors || 0, tc.observed || 0), error_b: A.pct(tb.errors || 0, tb.observed || 0)
+      });
+    }
+    return out.sort((a, b) => (b.error_rate || 0) - (a.error_rate || 0));
+  }
+});
+
+dash.calc('monthly_owned', {
+  inputs: ['cube'], title: 'Meridian Motion by month',
+  description: 'Meridian Motion visibility, negative share of mentions and own-site citation coverage in each monthly window, with the current engine, country, query type and topic filters.',
+  fn: (cube) => {
+    const A = window.AEO, p = A.params(dash.params());
+    const out = [];
+    for (let mo = 1; mo <= 6; mo++) {
+      const t = A.sum(cube.filter((r) => r.month === mo && A.keep(r, p)));
+      const b = A.brandStats(t, 1);
+      out.push({ month: mo, vis: b.vis, neg_rate: b.neg_rate, owned_cov: A.pct(t.owned_cited || 0, t.success || 0), answers: t.success || 0 });
+    }
+    return out;
+  }
+});
+</script>
+
+<script>
+(function () {
+  const F = window.AEOfmt;
+  const row = (id, scope) => { const d = dash.data(id); return d.status === 'ok' && d.data ? d.data.find((r) => r.scope === scope) : null; };
+  const unskel = (el, id) => { if (dash.data(id).status !== 'loading') el.classList.remove('dash-skeleton'); };
+
+  // Filters: static selects only listen and set value
+  const bind = (id, name) => {
+    document.querySelectorAll('#' + id).forEach((el) => el.addEventListener('change', () => dash.setParams({ [name]: el.value || null })));
+  };
+  bind('f-base', 'base'); bind('f-cur', 'cur'); bind('f-country', 'country'); bind('f-qt', 'qt');
+  document.querySelectorAll('#f-reset').forEach((b) => b.addEventListener('click', () => dash.resetParams()));
+  dash.onData(() => {
+    const p = window.AEO.params(dash.params());
+    const set = (id, v) => document.querySelectorAll('#' + id).forEach((el) => { if (document.activeElement !== el) el.value = v; });
+    set('f-base', p.base); set('f-cur', p.cur); set('f-country', p.country); set('f-qt', p.qt);
+  });
+
+  const optDraw = (field, allLabel, name) => (sel) => {
+    const d = dash.data('cube');
+    const vals = d.status === 'ok' ? Array.from(new Set(d.data.map((r) => r[field]))).sort() : [];
+    sel.replaceChildren(new Option(allLabel, ''), ...vals.map((v) => new Option(v, v)));
+    sel.value = dash.params()[name] || '';
+    sel.onchange = () => dash.setParams({ [name]: sel.value || null });
+  };
+  dash.draw('f_engine', optDraw('engine', 'All engines', 'engine'));
+  dash.draw('f_topic', optDraw('topic', 'All topics', 'topic'));
+
+  // KPI tiles
+  dash.draw('k', (el) => {
+    const r = row('kpi', 'Current'), k = el.dataset.k;
+    const v = r ? r[k] : null;
+    el.textContent = !r ? '—' : k === 'avg_pos' ? (v == null ? '—' : d3.format('.2f')(v)) : k === 'net' ? F.pp(v).replace(' pp', ' pp') : F.pct(v);
+    unskel(el, 'kpi');
+  });
+  dash.draw('kb', (el) => { const r = row('kpi', 'Baseline'); el.textContent = r ? F.pct(r[el.dataset.k]) : '—'; });
+  dash.draw('kn', (el) => { const r = row('kpi', 'Current'); el.textContent = r ? F.num(r[el.dataset.k]) : '—'; });
+  dash.draw('kd', (el) => {
+    const r = row('kpi', 'Change'), v = r ? r[el.dataset.k] : null;
+    el.textContent = F.pp(v);
+    el.className = F.tone(v, el.dataset.good);
+  });
+  dash.draw('mt', (el) => {
+    const d = dash.data('matched'), m = d.status === 'ok' && d.data ? d.data[0] : null;
+    el.textContent = m ? F.pp(m.delta) : '—';
+    el.className = m ? 'big ' + F.tone(m.delta, 'up') : 'big';
+  });
+  dash.draw('mtc', (el) => { const d = dash.data('matched'); el.textContent = d.status === 'ok' && d.data ? F.num(d.data[0].cells) : '—'; });
+
+  // Takeaway
+  dash.draw('tk_vis', (el) => { const r = row('kpi', 'Current'); el.textContent = r ? F.pct(r.vis) : '—'; });
+  dash.draw('tk_dir', (el) => {
+    const d = dash.data('matched'), m = d.status === 'ok' && d.data ? d.data[0] : null;
+    el.textContent = !m || m.delta == null ? 'changed' : Math.abs(m.delta) < 0.05 ? 'was unchanged' : m.delta > 0 ? 'rose' : 'fell';
+  });
+  dash.draw('tk_md', (el) => {
+    const d = dash.data('matched'), m = d.status === 'ok' && d.data ? d.data[0] : null;
+    el.textContent = m && m.delta_abs != null ? d3.format('.1f')(m.delta_abs) + ' percentage points' : '—';
+  });
+  dash.draw('tk_issue', (el) => {
+    const d = dash.data('issues'), r = d.status === 'ok' && d.data && d.data.length ? d.data[0] : null;
+    el.textContent = r ? r.topic + ' (' + r.why + ')' : '—';
+  });
+
+  // Issues table
+  dash.draw('issues_tbody', (tb) => {
+    const d = dash.data('issues');
+    tb.replaceChildren();
+    if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 10; td.className = 'l'; td.textContent = 'This table could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) return;
+    d.data.forEach((r, i) => {
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.topic);
+      const c0 = tr.insertCell(); const rk = document.createElement('span'); rk.className = 'rank'; rk.textContent = (i + 1) + '.';
+      const nm = document.createElement('span'); nm.textContent = r.topic; c0.append(rk, nm);
+      const add = (txt, cls) => { const c = tr.insertCell(); c.textContent = txt; if (cls) c.className = cls; return c; };
+      add(d3.format('.1f')(r.score));
+      add(F.pct(r.vis_c));
+      add(F.pp(r.matched_d), F.tone(r.matched_d, 'up'));
+      add(F.pp(r.neg_d), F.tone(r.neg_d, 'down'));
+      add(F.pp(r.cite_d), F.tone(r.cite_d, 'up'));
+      add(r.gainer ? r.gainer + ' ' + F.pp(r.gainer_d) : '—', 'l');
+      add(F.pct(r.err_c), r.err_c >= 8 ? 'bad' : '');
+      add(F.num(r.n_c));
+      add(r.why, 'why');
+    });
+  });
+
+  // Brands table
+  dash.draw('brands_tbody', (tb) => {
+    const d = dash.data('brands');
+    tb.replaceChildren();
+    if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 11; td.className = 'l'; td.textContent = 'This table could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) return;
+    for (const r of d.data) {
+      const tr = tb.insertRow(); if (r.owned) tr.className = 'own';
+      const add = (txt, cls) => { const c = tr.insertCell(); c.textContent = txt; if (cls) c.className = cls; };
+      add(r.brand);
+      add(F.pct(r.vis_c)); add(F.pp(r.vis_d), r.owned ? F.tone(r.vis_d, 'up') : 'flat'); add(F.pp(r.matched_d), r.owned ? F.tone(r.matched_d, 'up') : 'flat');
+      add(F.pct(r.sov_c)); add(r.avgpos_c == null ? '—' : d3.format('.2f')(r.avgpos_c)); add(F.pct(r.first_c)); add(F.pct(r.firstcond_c));
+      add(F.pct(r.neg_c)); add(F.pp(r.net_c)); add(F.pct(r.cite_c));
+    }
+  });
+
+  // Domains table
+  dash.draw('domains_tbody', (tb) => {
+    const d = dash.data('domains');
+    tb.replaceChildren();
+    if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.className = 'l'; td.textContent = 'This table could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) return;
+    for (const r of d.data) {
+      const tr = tb.insertRow();
+      const add = (txt, cls) => { const c = tr.insertCell(); c.textContent = txt; if (cls) c.className = cls; };
+      add(r.domain); add(r.type, 'l'); add(F.pct(r.share_b)); add(F.pct(r.share_c)); add(F.pp(r.delta), r.type === 'owned' ? F.tone(r.delta, 'up') : 'flat');
+    }
+  });
+
+  // Health table
+  dash.draw('health_tbody', (tb) => {
+    const d = dash.data('health');
+    tb.replaceChildren();
+    if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 8; td.className = 'l'; td.textContent = 'This table could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) return;
+    for (const r of d.data) {
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.engine) + ',' + encodeURIComponent(r.country);
+      const add = (txt, cls) => { const c = tr.insertCell(); c.textContent = txt; if (cls) c.className = cls; };
+      add(r.engine); add(r.country === 'CA' ? 'Canada' : r.country, 'l'); add(F.num(r.planned)); add(F.num(r.observed)); add(F.num(r.missing));
+      add(F.pct(r.coverage), r.coverage != null && r.coverage < 93 ? 'bad' : ''); add(F.pct(r.error_rate), r.error_rate >= 6 ? 'bad' : ''); add(F.pct(r.error_b));
+    }
+  });
+
+  // Trend line chart
+  const picked = new Set();
+  dash.draw('trend', (el) => {
+    const d = dash.data('trend');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
+    const A = window.AEO, rows = d.data.filter((r) => r.vis != null);
+    const colors = dash.colors;
+    const color = (b) => colors[A.BRANDS.indexOf(b) % colors.length];
+    const legend = document.createElement('div'); legend.className = 'legend';
+    const box = document.createElement('div'); box.style.position = 'relative';
+    el.append(legend, box);
+    const W = Math.max(280, el.clientWidth), H = 280, m = { t: 10, r: 16, b: 28, l: 40 };
+    const x = d3.scalePoint().domain([1, 2, 3, 4, 5, 6]).range([m.l, W - m.r]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, Math.max(10, d3.max(rows, (r) => r.vis) * 1.1)]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Line chart of each brand\'s visibility by monthly window');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((mo) => 'Month ' + mo));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%'));
+    const series = d3.groups(rows, (r) => r.brand);
+    const line = d3.line().x((r) => x(r.month)).y((r) => y(r.vis));
+    const paths = svg.append('g').selectAll('path').data(series).join('path')
+      .attr('fill', 'none').style('stroke', ([b]) => color(b)).attr('stroke-width', ([b]) => (b === A.BRANDS[0] ? 3 : 1.6)).attr('d', ([, v]) => line(v));
+    const dots = svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.month)).attr('cy', (r) => y(r.vis)).attr('r', (r) => (r.brand === A.BRANDS[0] ? 3.5 : 2.5)).style('fill', (r) => color(r.brand));
+    let hover = null;
+    const restyle = () => {
+      const focus = hover ? new Set([hover]) : picked;
+      paths.attr('opacity', ([b]) => (!focus.size || focus.has(b) ? 1 : 0.2)).attr('stroke-width', ([b]) => (focus.has(b) || (!focus.size && b === A.BRANDS[0]) ? 3 : 1.6));
+      dots.attr('opacity', (r) => (!focus.size || focus.has(r.brand) ? 1 : 0.2));
+    };
+    for (const b of A.BRANDS) {
+      const btn = document.createElement('button'); btn.type = 'button';
+      const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = color(b);
+      const t = document.createElement('span'); t.textContent = b; btn.append(sw, t);
+      btn.setAttribute('aria-pressed', picked.has(b) ? 'true' : 'false');
+      btn.addEventListener('mouseenter', () => { hover = b; restyle(); });
+      btn.addEventListener('mouseleave', () => { hover = null; restyle(); });
+      btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) { hover = b; restyle(); } });
+      btn.addEventListener('blur', () => { hover = null; restyle(); });
+      btn.addEventListener('click', () => { picked.has(b) ? picked.delete(b) : picked.add(b); btn.setAttribute('aria-pressed', picked.has(b) ? 'true' : 'false'); restyle(); });
+      legend.append(btn);
+    }
+    restyle();
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.append(tip);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const mo = x.domain().reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
+        const pts = rows.filter((r) => r.month === mo).sort((a, b) => b.vis - a.vis);
+        tip.replaceChildren();
+        const h = document.createElement('div'); h.textContent = 'Month ' + mo + ' · ' + A.WINDOWS[mo - 1] + ' · ' + d3.format(',')(pts[0] ? pts[0].answers : 0) + ' answers'; tip.append(h);
+        for (const r of pts) { const l = document.createElement('div'); l.textContent = r.brand + ': ' + d3.format('.1f')(r.vis) + '%'; tip.append(l); }
+        tip.hidden = false;
+        const left = x(mo) + 12, tw = tip.offsetWidth;
+        tip.style.left = (left + tw > W ? x(mo) - tw - 12 : left) + 'px'; tip.style.top = m.t + 'px';
+      })
+      .on('mouseleave', () => { tip.hidden = true; });
+  });
+
+  // Source type grouped bars
+  dash.draw('srctype', (el) => {
+    const d = dash.data('source_types');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
+    const rows = d.data, W = Math.max(260, el.clientWidth), rowH = 34, m = { t: 24, r: 56, b: 10, l: 90 };
+    const H = m.t + m.b + rows.length * rowH;
+    const box = document.createElement('div'); box.style.position = 'relative'; el.append(box);
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.share_b || 0, r.share_c || 0)) * 1.1 || 1]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.type)).range([m.t, H - m.b]).padding(0.2);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Bar chart of citation share by source type, baseline and current');
+    const lg = svg.append('g').attr('class', 'axis');
+    [['Baseline', 'var(--cds-chart-muted)', 0], ['Current', dash.colors[0], 90]].forEach(([t, c, dx]) => {
+      lg.append('rect').attr('x', m.l + dx).attr('y', 4).attr('width', 10).attr('height', 10).style('fill', c);
+      lg.append('text').attr('x', m.l + dx + 14).attr('y', 13).text(t);
+    });
+    svg.append('g').attr('class', 'axis').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.type) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text((r) => r.type);
+    const bh = y.bandwidth() / 2;
+    const g = svg.append('g');
+    g.selectAll('.b').data(rows).join('rect').attr('x', m.l).attr('y', (r) => y(r.type)).attr('height', bh - 1).attr('width', (r) => x(r.share_b || 0) - m.l).style('fill', 'var(--cds-chart-muted)');
+    g.selectAll('.c').data(rows).join('rect').attr('x', m.l).attr('y', (r) => y(r.type) + bh).attr('height', bh - 1).attr('width', (r) => x(r.share_c || 0) - m.l).style('fill', dash.colors[0]);
+    svg.append('g').attr('class', 'axis').selectAll('text').data(rows).join('text').attr('x', (r) => x(Math.max(r.share_b || 0, r.share_c || 0)) + 4).attr('y', (r) => y(r.type) + y.bandwidth() / 2 + 4)
+      .text((r) => d3.format('.1f')(r.share_c || 0) + '%');
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.append(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.type)).attr('height', y.bandwidth()).attr('fill', 'transparent')
+      .on('mousemove', (ev, r) => {
+        tip.replaceChildren();
+        [r.type, 'Baseline ' + window.AEOfmt.pct(r.share_b), 'Current ' + window.AEOfmt.pct(r.share_c), 'Change ' + window.AEOfmt.pp(r.delta)].forEach((s) => { const l = document.createElement('div'); l.textContent = s; tip.append(l); });
+        tip.hidden = false; tip.style.left = Math.min(W - tip.offsetWidth, x(Math.max(r.share_b || 0, r.share_c || 0)) + 8) + 'px'; tip.style.top = (y(r.type) - 8) + 'px';
+      })
+      .on('mouseleave', () => { tip.hidden = true; });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const F = window.AEOfmt;
+  const DRV = [['vis', 'Visibility lost', 0], ['neg', 'Negative mentions up', 1], ['cite', 'Own-site citations down', 2]];
+  const driverOf = (r) => {
+    const v = [r.matched_d == null ? 0 : -r.matched_d, r.neg_d == null ? 0 : r.neg_d, r.cite_d == null ? 0 : -r.cite_d];
+    return v.indexOf(Math.max(...v));
+  };
+
+  dash.draw('issue_bars', (el) => {
+    const d = dash.data('issues');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This list could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
+    const sel = dash.params().topic || '';
+    const max = Math.max(5, d3.max(d.data, (r) => r.score) || 0);
+    const key = document.createElement('div'); key.className = 'ikey';
+    DRV.forEach(([, label, i]) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.style.background = dash.colors[i]; s.append(sw, document.createTextNode(label)); key.append(s); });
+    el.append(key);
+    d.data.forEach((r) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'irow';
+      b.setAttribute('aria-pressed', r.topic === sel ? 'true' : 'false');
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.topic;
+      const tr = document.createElement('span'); tr.className = 'track';
+      const bar = document.createElement('span'); bar.className = 'bar'; bar.style.display = 'block';
+      bar.style.width = (100 * r.score / max) + '%'; bar.style.background = r.score >= 3 ? dash.colors[driverOf(r)] : 'var(--cds-chart-muted)';
+      tr.append(bar);
+      const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = d3.format('.1f')(r.score);
+      sc.dataset.source = 'issues'; sc.dataset.field = 'score'; sc.dataset.where = 'topic=' + encodeURIComponent(r.topic);
+      const wy = document.createElement('span'); wy.className = 'wy'; wy.textContent = r.why + ' · ' + d3.format(',')(r.n_c) + ' answers';
+      b.append(nm, tr, sc, wy);
+      b.addEventListener('click', () => dash.setParams({ topic: r.topic === (dash.params().topic || '') ? null : r.topic }));
+      el.append(b);
+    });
+  });
+
+  dash.draw('focus_title', (el) => { el.textContent = dash.params().topic || 'All topics'; });
+
+  dash.draw('mtd', (el) => {
+    const d = dash.data('matched'), m = d.status === 'ok' && d.data ? d.data[0] : null;
+    el.textContent = m ? F.pp(m.delta) : '—';
+    el.className = m ? F.tone(m.delta, 'up') : '';
+  });
+
+  dash.draw('focus_chart', (el) => {
+    const d = dash.data('monthly_owned');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load.'; return; }
+    if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
+    const A = window.AEO, p = A.params(dash.params());
+    const rows = d.data;
+    const S = [['vis', 'Visibility', 0], ['neg_rate', 'Negative share', 1], ['owned_cov', 'Own site cited', 2]];
+    const col = (i) => dash.colors[i % dash.colors.length];
+    const box = document.createElement('div'); box.style.position = 'relative'; el.append(box);
+    const W = Math.max(280, el.clientWidth), H = 240, m = { t: 22, r: 104, b: 26, l: 38 };
+    const x = d3.scalePoint().domain([1, 2, 3, 4, 5, 6]).range([m.l, W - m.r]).padding(0.4);
+    const vals = rows.flatMap((r) => S.map(([k]) => r[k])).filter((v) => v != null);
+    const y = d3.scaleLinear().domain([0, Math.max(10, (d3.max(vals) || 0) * 1.12)]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Line chart of Meridian Motion visibility, negative share of mentions and own-site citation by month');
+    const step = x.step();
+    const shade = (ms, label) => {
+      const xs = ms.map((mo) => x(mo));
+      svg.append('rect').attr('class', 'shade').attr('x', d3.min(xs) - step / 2).attr('width', d3.max(xs) - d3.min(xs) + step).attr('y', m.t - 18).attr('height', H - m.b - m.t + 18);
+      svg.append('text').attr('class', 'shade-lbl').attr('x', d3.min(xs) - step / 2 + 4).attr('y', m.t - 6).text(label);
+    };
+    const mb = A.months(p.base), mc = A.months(p.cur);
+    shade(mb, 'Baseline'); if (mc.some((mo) => !mb.includes(mo))) shade(mc.filter((mo) => !mb.includes(mo)), 'Current');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((mo) => (W < 460 ? 'M' : 'Month ') + mo));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => v + '%'));
+    const ends = [];
+    S.forEach(([k, label, ci]) => {
+      const pts = rows.filter((r) => r[k] != null);
+      svg.append('path').attr('fill', 'none').style('stroke', col(ci)).attr('stroke-width', 2.2).attr('d', d3.line().x((r) => x(r.month)).y((r) => y(r[k]))(pts));
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(r.month)).attr('cy', (r) => y(r[k])).attr('r', 3).style('fill', col(ci));
+      const last = pts[pts.length - 1]; if (last) ends.push({ y: y(last[k]), label, ci, v: last[k] });
+    });
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    svg.append('g').selectAll('text').data(ends).join('text').attr('x', x(6) + 8).attr('y', (e) => e.y + 4)
+      .style('fill', (e) => col(e.ci)).style('font-size', 'var(--cds-font-size-caption)').text((e) => e.label + ' ' + d3.format('.0f')(e.v) + '%');
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.append(tip);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const mo = x.domain().reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
+        const r = rows.find((q) => q.month === mo);
+        tip.replaceChildren();
+        const lines = ['Month ' + mo + ' · ' + A.WINDOWS[mo - 1], d3.format(',')(r.answers) + ' answers'].concat(S.map(([k, label]) => label + ': ' + F.pct(r[k])));
+        lines.forEach((s) => { const l = document.createElement('div'); l.textContent = s; tip.append(l); });
+        tip.hidden = false;
+        const tw = tip.offsetWidth; const left = x(mo) + 12;
+        tip.style.left = (left + tw > W ? x(mo) - tw - 12 : left) + 'px'; tip.style.top = m.t + 'px';
+      })
+      .on('mouseleave', () => { tip.hidden = true; });
+  });
+})();
+</script>
