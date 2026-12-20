@@ -118,10 +118,16 @@ def brief(ex, base, cur, head, ranked, dive, health, chosen_by, appendix=False):
             if abs(mx) < 3:
                 why.append(f"Specific to {E(own)}: the other {len(others)} brands stay at {p(lo)} to {p(hi)} negative in the same answers.")
     if cd:
-        why.append(f"Sudden: it starts on {E(cd['date'])} and holds every month since.")
+        mid = (cd["before"] + cd["after"]) / 2
+        later = [mm[key] for mm in mon if mm["start"] >= cd["date"] and mm[key] is not None]
+        up_ = cd["after"] > cd["before"]
+        holds = bool(later) and all((v > mid) if up_ else (v < mid) for v in later)
+        why.append(f"Sudden: it starts on {E(cd['date'])}" + (" and holds in every month since." if holds else ", though later months do not all stay at the new level."))
     rank_pos = [s["topic"] for s in ranked].index(t) + 1
     why.append(f"Ranks #{rank_pos} of {len(ranked)} topics by size of move ({sig['score']:.1f} pp)" + (
-        f"; chosen by the team over #1 {E(ranked[0]['topic'])} because it reaches more answers." if chosen_by == "pinned" and rank_pos > 1 else "."))
+        f"; pinned by the team (--topic). #1 by score is {E(ranked[0]['topic'])}." if chosen_by == "pinned" and rank_pos > 1 else "."))
+    if (sig["top_competitor_gain"] or 0) >= 5:
+        why.append(f"A competitor gained: {E(sig['top_competitor'])} is up {pp(sig['top_competitor_gain'])} like for like in the same answers.")
     if (sig["error_rate_current"] or 0) < 8:
         why.append(f"Not a collection problem: {p(sig['error_rate_current'])} errors in this topic.")
     else:
@@ -132,14 +138,19 @@ def brief(ex, base, cur, head, ranked, dive, health, chosen_by, appendix=False):
     cannot = ["Why it happened: the data records what engines said, not what changed on any site or product.",
               "Whether it affects traffic or sales: the export has no such data."]
     if dive["driver"] == "negative":
-        cannot.insert(1, "Whether there is a real product problem: the rise is spread evenly across all " + str(len(dive["topic_themes"])) + " theme labels in this topic.")
+        mults = [r["multiple"] for r in dive["themes"] if r["multiple"]]
+        if mults and max(mults) / min(mults) <= 1.5:
+            cannot.insert(1, f"Whether there is a real product problem: the rise is spread across all {len(mults)} theme labels in this topic, so none stands out.")
+        elif mults:
+            top_theme = max((r for r in dive["themes"] if r["multiple"]), key=lambda r: r["multiple"])
+            cannot.insert(1, f"Whether there is a real product problem: the rise is largest for “{E(top_theme['theme'])}” ({top_theme['multiple']:.1f}×), but themes are labels on the sentence, not verified product facts.")
     if conf and td_:
         c_cur = next((c for c in conf if c["window"] == "current"), None)
         if c_cur and c_cur["rate_with"] is not None and c_cur["rate_without"] is not None:
             gap = c_cur["rate_with"] - c_cur["rate_without"]
             dom_row = next(d for d in dive["domains"] if d["domain"] == td_)
             if abs(gap) < 3:
-                cannot.insert(1, f"Whether {E(td_)} caused it: its citations rose {pp(dom_row['change'])} the same day, but answers citing it are no more negative ({p(c_cur['rate_with'])} vs {p(c_cur['rate_without'])}).")
+                cannot.insert(1, f"Whether {E(td_)} caused it: its share of citations here moved {pp(dom_row['change'])}, but answers citing it are no different ({p(c_cur['rate_with'])} vs {p(c_cur['rate_without'])}).")
             else:
                 cannot.insert(1, f"Whether {E(td_)} caused it. Answers citing it differ ({p(c_cur['rate_with'])} vs {p(c_cur['rate_without'])} without), which is a lead to check, not proof.")
 
@@ -148,16 +159,16 @@ def brief(ex, base, cur, head, ranked, dive, health, chosen_by, appendix=False):
         todo.append(f"List the exact claims engines make about {E(own)} here (evidence.csv has every answer).")
         if td_:
             todo.append(f"Read the {E(td_)} pages these answers cite.")
-        todo.append(f"Ask {E(own)} what changed around {E(cd['date']) if cd else 'that date'}: set pages, size guidance, returns, reviews.")
+        todo.append(f"Ask {E(own)} what changed around {E(cd['date']) if cd else 'that date'}: its own {E(t.lower())} pages, product details, returns or reviews.")
         todo.append("Respond with content only once the claims are checked against real product facts.")
     elif dive["driver"] == "citation":
         todo.append(f"Check that {E(own)}'s {E(t.lower())} pages that used to be cited are live, indexable and unchanged since {E(cd['date']) if cd else 'the change'}.")
-        todo.append("Compare which sources engines cite instead, using the citation table below.")
-        todo.append("Ask the customer about site changes, redirects or removed pages around that date.")
+        todo.append("Compare which sources engines cite instead (the citation table, with --appendix).")
+        todo.append(f"Ask {E(own)} about site changes, redirects or removed pages around that date.")
     else:
         todo.append(f"Read answers where competitors are named and {E(own)} is not, and list what they are recommended for.")
         todo.append("Compare cited sources before and after the change.")
-        todo.append("Ask the customer about launches, pricing or content changes around that date.")
+        todo.append(f"Ask {E(own)} about launches, pricing or content changes around that date.")
 
     # --- sections
     tiles = [
@@ -456,7 +467,7 @@ APPENDIX = """<h2 id="details">Details</h2>
 <li>Answers are deduplicated by answer ID, dated in America/New_York, and joined to the collection plan. Visibility counts a brand once per answer, over successful answers only.</li>
 <li>Like-for-like change is the data dictionary's matched cell visibility: the mean over question × engine × country cells with a successful answer in both windows, each cell weighted equally.</li>
 <li>“Answers with a negative mention” is not in the data dictionary: negative mentions of {own} ÷ all successful answers. It shows how many answers carry the problem, combining how often {own} is named with how it is framed.</li>
-<li>The change date is the single split of the daily series that maximises the before/after difference, with at least 14 days on each side.</li>
+<li>The change date is estimated: the single split of the daily series that maximises the before/after difference, with at least 14 days on each side.</li>
 <li>Percentage-point changes are current minus baseline. A dash means a zero denominator: unavailable, not zero.</li>
 </ul>
 """

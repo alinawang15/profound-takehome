@@ -89,7 +89,7 @@ tests/           hand-built fixture and unit tests
 
 ## Exploratory dashboard
 
-`dashboard/` holds the interactive dashboard used to explore the data and find the issue: every data dictionary measure with filters for windows, engine, country, query type and topic. It is walkthrough material, not the director's weekly output. See `dashboard/README.md`.
+`dashboard/` holds the interactive dashboard used to explore the data and find the issue: every data dictionary measure with filters for windows, engine, country, query type and topic. It is walkthrough material, not the director's weekly output. `dashboard/preview.py` builds an offline copy that opens in any browser, and `dashboard/sample_output/` has screenshots. See `dashboard/README.md`.
 
 ## The pick: Coordinated outfits
 

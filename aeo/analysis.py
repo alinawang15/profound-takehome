@@ -203,7 +203,11 @@ def deep_dive(ex, topic, base, cur, signals, n_examples=4):
     for d in dom_rows:
         d["change"] = d["current"] - d["base"]
     dom_rows.sort(key=lambda d: -abs(d["change"]))
-    top_dom = dom_rows[0]["domain"] if dom_rows else None
+    # The domain whose share moved most, other than the brand's own site (citing its own
+    # site is part of the citation measure, so checking it against itself is circular).
+    # Only a shift of 3 pp or more is worth checking.
+    shifted = [d for d in dom_rows if d["domain"] not in od and abs(d["change"]) >= 3]
+    top_dom = shifted[0]["domain"] if shifted else None
     confound = []
     if top_dom:
         cites = lambda r: any(M.host(u) == top_dom for u in r["cit"])
