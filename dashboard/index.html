@@ -1,72 +1,76 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
-<style>
-.aeo { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
-.aeo h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
-.aeo h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-.aeo .lede { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 70ch; }
-.aeo .takeaway { margin: 0 0 var(--cds-gap-lg); max-width: 75ch; font-size: var(--cds-font-size-body); }
+<style>.aeo { font-family: var(--font-anthropic-sans); color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.aeo h1 { font-family: var(--font-anthropic-sans); font-weight: 500; letter-spacing: -0.02em; font-size: var(--cds-font-size-title); line-height: 1.15; margin: 0 0 6px; }
+.aeo h2 { font-size: var(--cds-font-size-heading); font-weight: 500; letter-spacing: -0.01em; margin: 0; }
 .aeo .muted { color: var(--color-fg-muted); }
 .aeo .small { font-size: var(--cds-font-size-caption); }
-.aeo .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: flex-end; margin-bottom: var(--cds-gap-lg); }
-.aeo .filters label { display: flex; flex-direction: column; gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.aeo .btn { font: inherit; font-size: var(--cds-font-size-caption); background: var(--color-panel); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 10px; cursor: pointer; }
+.aeo .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--cds-gap-sm) var(--cds-gap-lg); margin-bottom: var(--cds-gap-md); }
+.aeo .lede { color: var(--color-fg-muted); margin: 0; font-size: var(--cds-font-size-caption); }
+.aeo .takeaway { margin: 0 0 var(--cds-gap-lg); max-width: 80ch; line-height: 1.55; }
+.aeo .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: flex-end; padding: var(--cds-pad-md) var(--cds-pad-lg); margin-bottom: var(--cds-gap-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.aeo .filters label { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo .btn { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 7px 12px; cursor: pointer; margin-left: auto; }
+.aeo .btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 .aeo .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
-.aeo .section { margin-bottom: var(--cds-gap-xl); }
-.aeo .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
-.aeo .tile .label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 4px; }
-.aeo .tile .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
-.aeo .tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.aeo .card-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: var(--cds-gap-md); }
+.aeo .card-h p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo .section { margin-bottom: var(--cds-gap-lg); }
+.aeo .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); margin-bottom: var(--cds-gap-lg); overflow: hidden; }
+.aeo .kpi { padding: var(--cds-pad-lg); border-right: 1px solid var(--color-border-line); margin-right: -1px; border-bottom: 1px solid var(--color-border-line); margin-bottom: -1px; }
+.aeo .kpi .label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 8px; }
+.aeo .kpi .big { font-weight: 500; letter-spacing: -0.02em; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.aeo .kpi .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
 .aeo .good { color: var(--color-ok); }
 .aeo .bad { color: var(--color-bad); }
 .aeo .flat { color: var(--color-fg-muted); }
 .aeo .tablewrap { overflow-x: auto; }
 .aeo table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
-.aeo th, .aeo td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
-.aeo th:first-child, .aeo td:first-child, .aeo td.l, .aeo th.l { text-align: left; }
-.aeo th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
-.aeo tr.own td { font-weight: var(--cds-font-weight-medium); }
-.aeo .why { white-space: normal; min-width: 220px; text-align: left; }
-.aeo .chartbox { position: relative; min-height: 300px; }
-.aeo .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.aeo th, .aeo td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.aeo tbody tr:last-child td { border-bottom: 0; }
+.aeo th:first-child, .aeo td:first-child, .aeo td.l, .aeo th.l { text-align: left; padding-left: 0; }
+.aeo th { font-weight: 500; color: var(--color-fg-muted); }
+.aeo tr.own td { font-weight: 500; }
+.aeo .chartbox { position: relative; min-height: 280px; }
+.aeo .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; line-height: 1.5; }
 .aeo .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
 .aeo .axis path, .aeo .axis line { stroke: var(--cds-chart-axis); }
 .aeo .grid line { stroke: var(--cds-chart-grid); }
-.aeo .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: var(--cds-gap-sm); }
+.aeo .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: var(--cds-gap-sm); }
 .aeo .legend button { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 0; color: var(--color-fg); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; }
 .aeo .legend button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 .aeo .legend button[aria-pressed="true"] { text-decoration: underline; }
 .aeo .sw { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
-.aeo .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
-.aeo details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
-.aeo details li { margin-bottom: 4px; }
-.aeo .rank { display: inline-block; min-width: 1.5em; color: var(--color-fg-muted); }
-.aeo .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-md); align-items: start; }
-.aeo .issuelist { display: flex; flex-direction: column; gap: 2px; min-height: 200px; }
-.aeo .irow { display: grid; grid-template-columns: minmax(110px, 9em) 1fr 3.2em; gap: 4px 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--color-fg); background: none; border: 0; border-radius: var(--cds-radius); padding: 6px 6px; cursor: pointer; }
+.aeo .two, .aeo .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-lg); align-items: start; }
+.aeo .split { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.aeo details summary { cursor: pointer; font-weight: 500; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo details li { margin-bottom: 6px; }
+.aeo .issuelist { display: flex; flex-direction: column; min-height: 200px; }
+.aeo .irow { display: grid; grid-template-columns: minmax(120px, 10em) 1fr 3.4em; gap: 2px 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--color-fg); background: none; border: 0; border-bottom: 1px solid var(--color-border-line); padding: 10px 8px; cursor: pointer; }
+.aeo .irow:last-child { border-bottom: 0; }
 .aeo .irow:hover { background: var(--color-bg); }
-.aeo .irow:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
-.aeo .irow[aria-pressed="true"] { background: var(--color-bg); box-shadow: inset 3px 0 0 var(--color-fg); }
-.aeo .irow .nm { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
-.aeo .irow .track { height: 10px; border-radius: 5px; background: var(--cds-chart-grid); overflow: hidden; }
-.aeo .irow .bar { height: 100%; border-radius: 5px; }
-.aeo .irow .sc { font-size: var(--cds-font-size-caption); text-align: right; font-variant-numeric: tabular-nums; }
+.aeo .irow:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.aeo .irow[aria-pressed="true"] { background: var(--color-bg); box-shadow: inset 2px 0 0 var(--color-fg); }
+.aeo .irow .nm { font-size: var(--cds-font-size-caption); font-weight: 500; }
+.aeo .irow .track { height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; }
+.aeo .irow .bar { height: 100%; border-radius: 3px; }
+.aeo .irow .sc { font-size: var(--cds-font-size-caption); text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
 .aeo .irow .wy { grid-column: 1 / -1; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.aeo .ikey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
-.aeo .ikey i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
-.aeo .chartbox.focus { min-height: 240px; margin-bottom: var(--cds-gap-md); }
-.aeo .tiles.mini { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-sm); }
-.aeo .tiles.mini .tile { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); }
-.aeo .tiles.mini .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
-.aeo .tiles.mini .label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.aeo .tiles.mini .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aeo .ikey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+.aeo .ikey i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.aeo .chartbox.focus { min-height: 260px; }
 .aeo .shade { fill: var(--color-bg); }
 .aeo .shade-lbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.aeo .foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
 </style>
 
 <div class="aeo">
-  <h1 id="title">Meridian Motion: AI answer visibility</h1>
-  <p class="lede">How eight AI engines describe Meridian Motion for 144 tracked shopping questions in the US and Canada, compared across two time windows. Pick a topic on the left to see it in detail. All companies and observations are synthetic.</p>
+  <div class="head">
+    <div>
+      <h1 id="title">Meridian Motion: AI answer visibility</h1>
+      <p class="lede">8 AI engines · 144 tracked questions · US and Canada · Apr 29 – Oct 28, 2026 · synthetic data</p>
+    </div>
+  </div>
   <p class="takeaway" id="takeaway">The topic that moved most against Meridian Motion is <b data-draw="tk_issue" data-source="issues" data-field="topic" data-row="0">—</b>. Across all questions in scope, Meridian Motion appeared in <b data-draw="tk_vis" data-source="kpi" data-field="vis" data-where="scope=Current">—</b> of successful answers in the current window, and like for like its visibility <span data-draw="tk_dir">—</span> by <b data-draw="tk_md" data-source="matched" data-field="delta_abs" data-row="0">—</b>.</p>
 
   <div class="filters" id="filters">
@@ -117,46 +121,49 @@
     <button class="btn" id="f-reset" type="button">Reset filters</button>
   </div>
 
+  <div class="kpis" id="kpis" data-embeddable>
+    <div class="kpi" id="tile-vis">
+      <div class="label">Visibility</div>
+      <div class="big" data-draw="k" data-k="vis" data-source="kpi" data-field="vis" data-where="scope=Current">—</div>
+      <div class="sub"><span data-draw="mtd" data-source="matched" data-field="delta" data-row="0">—</span> like for like · was <span data-draw="kb" data-k="vis" data-source="kpi" data-field="vis" data-where="scope=Baseline">—</span></div>
+    </div>
+    <div class="kpi" id="tile-sov">
+      <div class="label">Share of voice</div>
+      <div class="big" data-draw="k" data-k="sov" data-source="kpi" data-field="sov" data-where="scope=Current">—</div>
+      <div class="sub"><span data-draw="kd" data-k="sov" data-good="up" data-source="kpi" data-field="sov" data-where="scope=Change">—</span> · avg position <span data-draw="k" data-k="avg_pos" data-source="kpi" data-field="avg_pos" data-where="scope=Current">—</span></div>
+    </div>
+    <div class="kpi" id="tile-neg">
+      <div class="label">Negative share of mentions</div>
+      <div class="big" data-draw="k" data-k="neg_rate" data-source="kpi" data-field="neg_rate" data-where="scope=Current">—</div>
+      <div class="sub"><span data-draw="kd" data-k="neg_rate" data-good="down" data-source="kpi" data-field="neg_rate" data-where="scope=Change">—</span> · was <span data-draw="kb" data-k="neg_rate" data-source="kpi" data-field="neg_rate" data-where="scope=Baseline">—</span></div>
+    </div>
+    <div class="kpi" id="tile-cite">
+      <div class="label">Answers citing its own site</div>
+      <div class="big" data-draw="k" data-k="owned_cov" data-source="kpi" data-field="owned_cov" data-where="scope=Current">—</div>
+      <div class="sub"><span data-draw="kd" data-k="owned_cov" data-good="up" data-source="kpi" data-field="owned_cov" data-where="scope=Change">—</span> · was <span data-draw="kb" data-k="owned_cov" data-source="kpi" data-field="owned_cov" data-where="scope=Baseline">—</span></div>
+    </div>
+    <div class="kpi" id="tile-coll">
+      <div class="label">Collection coverage</div>
+      <div class="big" data-draw="k" data-k="coverage" data-source="kpi" data-field="coverage" data-where="scope=Current">—</div>
+      <div class="sub">error rate <span data-draw="k" data-k="error_rate" data-source="kpi" data-field="error_rate" data-where="scope=Current">—</span> · <span data-draw="kn" data-k="success" data-source="kpi" data-field="success" data-where="scope=Current">—</span> answers</div>
+    </div>
+  </div>
+
   <div class="section split" id="look">
     <div class="card" id="issues-card" data-embeddable>
-      <h2>Where to look this week</h2>
-      <p class="muted small">Topics ranked by the largest move against Meridian Motion, in percentage points: visibility lost like for like, a rise in negative mentions, or a drop in answers citing its own site. Select a topic to focus the page on it.</p>
+      <div class="card-h"><h2>Where to look this week</h2><p>Largest move against Meridian Motion, in pp. Select a topic to focus the page.</p></div>
       <div class="issuelist" data-draw="issue_bars" data-source="issues"></div>
     </div>
 
     <div class="card" id="focus-card" data-embeddable>
-      <h2><span data-draw="focus_title">—</span>, month by month</h2>
-      <p class="muted small">Meridian Motion in each monthly window with the current filters. Shaded months are the baseline and current windows.</p>
+      <div class="card-h"><h2><span data-draw="focus_title">—</span> by month</h2><p>Shaded: baseline and current windows.</p></div>
       <div class="chartbox focus" data-draw="focus_chart" data-source="monthly_owned"></div>
-      <div class="tiles mini">
-        <div class="tile" id="tile-vis">
-          <div class="label">Visibility</div>
-          <div class="big" data-draw="k" data-k="vis" data-source="kpi" data-field="vis" data-where="scope=Current">—</div>
-          <div class="sub">was <span data-draw="kb" data-k="vis" data-source="kpi" data-field="vis" data-where="scope=Baseline">—</span> · like for like <span data-draw="mtd" data-source="matched" data-field="delta" data-row="0">—</span></div>
-        </div>
-        <div class="tile" id="tile-neg">
-          <div class="label">Negative share of mentions</div>
-          <div class="big" data-draw="k" data-k="neg_rate" data-source="kpi" data-field="neg_rate" data-where="scope=Current">—</div>
-          <div class="sub">was <span data-draw="kb" data-k="neg_rate" data-source="kpi" data-field="neg_rate" data-where="scope=Baseline">—</span> · <span data-draw="kd" data-k="neg_rate" data-good="down" data-source="kpi" data-field="neg_rate" data-where="scope=Change">—</span></div>
-        </div>
-        <div class="tile" id="tile-cite">
-          <div class="label">Answers citing its own site</div>
-          <div class="big" data-draw="k" data-k="owned_cov" data-source="kpi" data-field="owned_cov" data-where="scope=Current">—</div>
-          <div class="sub">was <span data-draw="kb" data-k="owned_cov" data-source="kpi" data-field="owned_cov" data-where="scope=Baseline">—</span> · <span data-draw="kd" data-k="owned_cov" data-good="up" data-source="kpi" data-field="owned_cov" data-where="scope=Change">—</span></div>
-        </div>
-        <div class="tile" id="tile-sov">
-          <div class="label">Share of voice · avg position</div>
-          <div class="big"><span data-draw="k" data-k="sov" data-source="kpi" data-field="sov" data-where="scope=Current">—</span> · <span data-draw="k" data-k="avg_pos" data-source="kpi" data-field="avg_pos" data-where="scope=Current">—</span></div>
-          <div class="sub">first in <span data-draw="k" data-k="first_rate" data-source="kpi" data-field="first_rate" data-where="scope=Current">—</span> of answers · net sentiment <span data-draw="k" data-k="net" data-source="kpi" data-field="net" data-where="scope=Current">—</span></div>
-        </div>
-      </div>
-      <p class="muted small" id="pooled-note">Visibility "was" compares all answers in each window; like for like compares the same question, engine and country in both, which removes changes in how often each engine was collected.</p>
+
     </div>
   </div>
 
   <div class="section card" id="brands-card" data-embeddable>
-    <h2>Brands in this scope</h2>
-    <p class="muted small">Current window, with change from the baseline, for the topic and filters selected above. A rise in negative share for Meridian Motion alone points to something about Meridian, not the topic.</p>
+    <div class="card-h"><h2>Brands in this scope</h2><p>Current window, change vs baseline.</p></div>
     <div class="tablewrap">
       <table data-source="brands" data-row-key="brand" aria-label="Brand metrics">
         <thead><tr>
@@ -178,20 +185,17 @@
   </div>
 
   <div class="section card" id="trend-card" data-embeddable>
-    <h2>Visibility by month, all brands</h2>
-    <p class="muted small">Share of successful answers naming each brand, by monthly window. Pick a name to highlight its line.</p>
+    <div class="card-h"><h2>Visibility by month, all brands</h2><p>Share of answers naming each brand. Select a name to highlight it.</p></div>
     <div class="chartbox" data-draw="trend" data-source="trend"></div>
   </div>
 
   <div class="section two" id="sources-sec">
     <div class="card" id="srctype-card" data-embeddable>
-      <h2>Where citations come from</h2>
-      <p class="muted small">Share of all citation references by source type, baseline vs current. Repeated URLs in one answer count each time.</p>
+      <div class="card-h"><h2>Where citations come from</h2><p>Share of citation references, baseline vs current.</p></div>
       <div class="chartbox" data-draw="srctype" data-source="source_types"></div>
     </div>
     <div class="card" id="domains-card" data-embeddable>
-      <h2>Cited domains</h2>
-      <p class="muted small">Share of citation references by domain. A domain that jumps in one topic is a lead to read, not a cause.</p>
+      <div class="card-h"><h2>Cited domains</h2><p>Share of citation references.</p></div>
       <div class="tablewrap">
         <table data-source="domains" data-row-key="domain" aria-label="Cited domains">
           <thead><tr>
@@ -208,8 +212,7 @@
   </div>
 
   <div class="section card" id="health-card" data-embeddable>
-    <h2>Collection health, current window</h2>
-    <p class="muted small">Missing collections were planned but never recorded; errors were attempted but failed. Neither means the brand was absent. Coverage is shown by engine and country for the selected topic and query type.</p>
+    <div class="card-h"><h2>Collection health</h2><p>Missing and failed collections are not brand absence.</p></div>
     <div class="tablewrap">
       <table data-source="health" data-row-key="engine,country" aria-label="Collection health by engine and country">
         <thead><tr>

@@ -22,6 +22,7 @@ changes between windows.
 |---|---|
 | `build_cube.py` | Summarizes an export into one row per month × engine × country × question, with additive counts for every measure. Same rules as the brief: dedupe by `answer_id`, New York dates, plan join. |
 | `index.html` | The dashboard page: the measures (as calculations over the summary), the filters and the charts. |
+| `look.json` | Colors, type and corners for light and dark themes, taken from Profound's public site (Inter, near-black and white, orange, purple and mint accents). |
 
 ## Rebuilding
 
