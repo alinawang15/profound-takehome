@@ -58,12 +58,12 @@ def line_chart(monthly, series, height=230):
         out.append(f'<text x="{xs[i]:.1f}" y="{H - 8}" text-anchor="middle" class="ax">{E(m["window"])}</text>')
     for k, label, color in series:
         pts = [(xs[i], y(m[k])) for i, m in enumerate(monthly) if m[k] is not None]
-        out.append('<polyline fill="none" stroke="%s" stroke-width="2.5" points="%s"/>' % (color, " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)))
+        out.append('<polyline fill="none" style="stroke:%s" stroke-width="2.25" points="%s"/>' % (color, " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)))
         for (a, b), m in zip(pts, [m for m in monthly if m[k] is not None]):
-            out.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3.5" fill="{color}"><title>{E(m["window"])}: {m[k]:.1f}%</title></circle>'
+            out.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3.5" style="fill:{color}"><title>{E(m["window"])}: {m[k]:.1f}%</title></circle>'
                        f'<text x="{a:.1f}" y="{b - 8:.1f}" text-anchor="middle" class="lbl">{m[k]:.0f}</text>')
         if pts:
-            out.append(f'<text x="{pts[-1][0] + 10:.1f}" y="{pts[-1][1] + 4:.1f}" class="key" fill="{color}">{E(label)}</text>')
+            out.append(f'<text x="{pts[-1][0] + 10:.1f}" y="{pts[-1][1] + 4:.1f}" class="key" style="fill:{color}">{E(label)}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -169,9 +169,9 @@ def brief(ex, base, cur, head, ranked, dive, health, chosen_by, appendix=False):
     tiles_html = "".join(f'<div class="tile"><div class="tl">{E(a)}</div><div class="tv {c}">{b}</div><div class="ts">{E(s)}</div></div>' for a, b, s, c in tiles)
 
     short = {"negative": "negative share", "citation": "own site cited", "visibility": "visibility"}[dive["driver"]]
-    chart = line_chart(mon, [(key, short, "#c2410c"),
-                             ("visibility", "visibility", "#2563eb")] if key != "visibility" else
-                       [("visibility", "visibility", "#2563eb")])
+    chart = line_chart(mon, [(key, short, "var(--c2)"),
+                             ("visibility", "visibility", "var(--c1)")] if key != "visibility" else
+                       [("visibility", "visibility", "var(--c1)")])
 
     def split_table(rows, label):
         body = []
@@ -321,39 +321,50 @@ TEMPLATE = """<!DOCTYPE html>
 <title>AI answer review: {own}</title>
 <meta name="claude:search" content="A weekly brief on how AI search engines describe an activewear brand. It recommends one topic to investigate, shows the evidence with tables, a monthly trend chart and example answers, ranks other topics, and reports data-quality checks. Similar to an analyst memo or answer engine optimization report.">
 <style>
-:root {{ --fg:#1f2328; --muted:#5b636e; --line:#e4e7eb; --panel:#f7f8fa; --good:#15803d; --bad:#b91c1c; --warn:#a16207; --accent:#c2410c; }}
-* {{ box-sizing: border-box; }}
-body {{ margin:0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:#fff; }}
-.wrap {{ max-width: 1060px; margin: 0 auto; padding: 32px 20px 64px; }}
-h1 {{ font: 400 30px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 4px; }}
-h2 {{ font-size: 20px; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }}
-h3 {{ font-size: 15px; margin: 22px 0 6px; }}
+:root {{ color-scheme: light dark;
+  --bg: light-dark(#f7f7f8, #000000); --card: light-dark(#ffffff, #131313); --fg: light-dark(#0a0a0b, #edf2f5);
+  --muted: light-dark(#5e6266, #9f9f9f); --line: light-dark(#e4e4e7, #232323);
+  --good: light-dark(#0b8a62, #08ffb6); --bad: light-dark(#c81e4f, #ff4d7a); --warn: light-dark(#b0650a, #f5a03c);
+  --c1: light-dark(#e07a1f, #f5a03c); --c2: light-dark(#8e2bd6, #bb3eff); --hl: light-dark(#fdf1e4, #2a1d0d); }}
+:root[data-theme=light] {{ color-scheme: light; }} :root[data-theme=dark] {{ color-scheme: dark; }}
+* {{ box-sizing: border-box; min-width: 0; }}
+body {{ margin:0; font: 14px/1.55 Inter, "SF Pro Display", -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--fg); background:var(--bg); -webkit-font-smoothing: antialiased; }}
+.wrap {{ max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }}
+h1 {{ font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; }}
+h2 {{ font-weight: 500; font-size: 16px; letter-spacing: -0.01em; margin: 32px 0 12px; }}
+h3 {{ font-weight: 500; font-size: 13px; color: var(--muted); margin: 0 0 8px; }}
 .sub, .m, .note {{ color: var(--muted); }}
-.note {{ font-size: 13px; }}
-.pick {{ background: var(--panel); border:1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; margin: 22px 0; }}
-.pick .eyebrow {{ text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--accent); font-weight: 600; }}
-.pick h2 {{ border: 0; margin: 2px 0 8px; padding: 0; font: 400 26px/1.2 Georgia, serif; }}
-.tiles {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 10px; margin: 14px 0; }}
-.tile {{ background:#fff; border:1px solid var(--line); border-radius: 8px; padding: 12px 14px; }}
-.tl {{ font-size: 12px; color: var(--muted); }} .tv {{ font: 400 26px/1.2 Georgia, serif; }} .ts {{ font-size: 12px; color: var(--muted); }}
-.cols {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 18px; }}
-.cols ul {{ margin: 4px 0; padding-left: 18px; }} .cols li {{ margin-bottom: 6px; }}
+.sub {{ font-size: 12px; }} .note {{ font-size: 12px; }}
+.pick {{ background: var(--card); border:1px solid var(--line); border-radius: 8px; padding: 20px 22px; margin: 22px 0; }}
+.pick .eyebrow {{ display: inline-block; font-size: 12px; font-weight: 500; color: var(--c1); margin-bottom: 4px; }}
+.pick h2 {{ margin: 0 0 8px; font-size: 22px; letter-spacing: -0.02em; }}
+.pick > p {{ margin: 0; max-width: 80ch; }}
+.tiles {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); border:1px solid var(--line); border-radius: 8px; margin: 18px 0; overflow: hidden; }}
+.tile {{ padding: 14px 16px; border-right: 1px solid var(--line); margin-right: -1px; border-bottom: 1px solid var(--line); margin-bottom: -1px; }}
+.tl {{ font-size: 12px; color: var(--muted); margin-bottom: 6px; }}
+.tv {{ font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }}
+.ts {{ font-size: 12px; color: var(--muted); margin-top: 6px; }}
+.cols {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 22px; }}
+.cols ul {{ margin: 0; padding-left: 16px; }} .cols li {{ margin-bottom: 6px; font-size: 13px; }}
+ul {{ padding-left: 18px; }} li {{ margin-bottom: 4px; }}
 .good {{ color: var(--good); }} .bad {{ color: var(--bad); }} .flat {{ color: var(--muted); }} .warnc {{ color: var(--warn); }}
 .tw {{ overflow-x:auto; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }}
-th, td {{ padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }}
-th:first-child, td:first-child {{ text-align: left; }}
-th {{ color: var(--muted); font-weight: 600; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }}
+th, td {{ padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }}
+th:first-child, td:first-child {{ text-align: left; padding-left: 0; }}
+th {{ color: var(--muted); font-weight: 500; }}
 td.txt {{ white-space: normal; text-align: left; min-width: 220px; max-width: 420px; }}
-.chart {{ width: 100%; max-width: 760px; height: auto; }}
-.chart .grid {{ stroke: #eceef1; }} .chart .ax {{ fill: var(--muted); font-size: 11px; }} .chart .lbl {{ fill: var(--fg); font-size: 11px; }} .chart .key {{ font-size: 12px; font-weight: 600; }}
-.ex {{ border:1px solid var(--line); border-radius: 8px; margin: 10px 0; overflow: hidden; }}
-.exh {{ background: var(--panel); padding: 8px 12px; font-size: 13px; }}
-.ext {{ padding: 8px 12px; font-size: 13px; }} .ext div {{ margin: 2px 0; }}
-.pair {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 10px; }}
-.ext .hl {{ background: #fff3d6; border-radius: 3px; padding: 0 4px; }}
-details {{ margin: 8px 0; }} summary {{ cursor: pointer; font-weight: 600; }}
-@media print {{ .wrap {{ padding: 0; }} details {{ display:block; }} h2 {{ break-before: auto; }} }}
+.chart {{ width: 100%; max-width: 780px; height: auto; display: block; }}
+.chart .grid {{ stroke: var(--line); }} .chart .ax {{ fill: var(--muted); font-size: 11px; }} .chart .lbl {{ fill: var(--fg); font-size: 11px; }} .chart .key {{ font-size: 12px; font-weight: 500; }}
+.chartcard, .ex {{ background: var(--card); border:1px solid var(--line); border-radius: 8px; }}
+.ex {{ overflow: hidden; }}
+.exh {{ padding: 10px 14px; font-size: 12px; border-bottom: 1px solid var(--line); }}
+.ext {{ padding: 10px 14px; font-size: 13px; }} .ext div {{ margin: 2px 0; }}
+.pair {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 12px; margin-top: 12px; }}
+.ext .hl {{ background: var(--hl); border-radius: 4px; padding: 2px 6px; }}
+code {{ font-size: 12px; }}
+details {{ margin: 8px 0; }} summary {{ cursor: pointer; font-weight: 500; font-size: 13px; }}
+@media print {{ .wrap {{ padding: 0; }} details {{ display:block; }} }}
 </style></head><body><div class="wrap">
 
 <h1>AI answer review: {own}</h1>
@@ -379,7 +390,7 @@ details {{ margin: 8px 0; }} summary {{ cursor: pointer; font-weight: 600; }}
 from . import metrics as M  # noqa: E402  (used by the mix table)
 
 CONCISE = """<h2 id="evidence">The evidence in one view</h2>
-{chart}
+<div class="chartcard" style="padding:16px 16px 8px">{chart}</div>
 <p class="note">Meridian Motion in {topic} answers, by monthly window (about 30 days each, from the export manifest).</p>
 <div class="pair">{examples}</div>
 
