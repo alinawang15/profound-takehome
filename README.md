@@ -38,6 +38,12 @@ Run the tests (about 1 second):
 python3 -m unittest discover -s tests -t .
 ```
 
+Recount the headline numbers independently and compare them with the tool's output (about 3 seconds; exits with an error if any number differs):
+
+```
+python3 checks/independent_recount.py "<export folder>" sample_output/metrics.json
+```
+
 ## Outputs (in `--out`)
 
 | File | What it is |
@@ -70,6 +76,7 @@ aeo/analysis.py  windows, topic ranking, deep dive, data health
 aeo/render.py    the HTML brief
 run_brief.py     command line; writes the four outputs
 tests/           hand-built fixture and unit tests
+checks/          independent recount of the headline numbers (shares no code with aeo/)
 ```
 
 1. **Load and check.** The tool verifies checksums and deduplicates by `answer_id`, confirming that duplicate rows are exact copies. It dates each answer in America/New_York (any offset other than -04:00 is converted) and joins every answer to a planned key. Each check is reported as pass, warn or fail in the brief.
@@ -86,10 +93,49 @@ tests/           hand-built fixture and unit tests
    - compares the competitors in the same topic;
    - picks example answers from before and after the change.
 4. **Data health.** The tool reports coverage and errors by country, error hotspots (engine × country × topic), and how the plan's engine mix changed. It also compares the pooled and like-for-like change in overall visibility.
-5. **Write the brief.** Every number and every finding in the brief comes from the data. The three lists in the recommendation work differently:
-   - **Why this topic** is fully computed. Each sentence is a check (how many engines, countries and questions show the change; whether other brands moved; whether the change holds after its start date; whether a competitor gained; the topic's error rate), and a sentence appears only when its check passes.
-   - **What the team should do** is **rule-based**. The tool picks one of three fixed sets of suggestions by what moved most (negative mentions up, own-site citations down, or visibility down) and fills in the brand, topic, change date and the domain that shifted most. The suggestions are starting points written by me, not conclusions drawn from the data, and the team should adapt them.
-   - **What this data cannot tell us** combines two fixed limits that always apply (the data cannot show causes or business impact) with computed caveats that appear only when they apply: whether the domain that shifted most goes with the change, and whether one theme label stands out.
+5. **Write the brief.** `aeo/render.py` turns the results into the one-page brief, section by section, as described next.
+
+## How the one-page brief is built
+
+Every number and finding on the page comes from the data. The only fixed wording is the suggested next steps and two standing limits, both marked below. "pp" means percentage points; "adverse" means the direction that is bad for Meridian Motion (visibility or own-site citations down, negative share up).
+
+**The driver.** For the chosen topic, the driver is whichever of the three ranking moves is largest: visibility lost (like for like), negative share up, or own-site citations down. The driver decides the lead sentence, the trend line, the change date and which suggestions appear. For Coordinated outfits the driver is negative share.
+
+**Which topic.** The topic given with `--topic`, otherwise the top-ranked topic. Topics are sorted by score, with small-sample topics (under 200 current answers or 10 comparable cells) last.
+
+**1. Header.** The two windows compared and when the brief was generated.
+
+**2. Lead sentence.** The driver's value in the baseline and current windows, the change, and the estimated start date. The start date is the single split of the daily series that best separates before from after, with at least 14 days on each side. When the driver is negative share, a second sentence gives reach: visibility in the topic, and the share of all answers that carry a negative mention of the brand. If no topic moved 3 pp or more, the lead starts by saying there is no strong candidate this week.
+
+**3. Four numbers.** Negative share of mentions, answers with a negative mention, like-for-like visibility change, and successful answers in the topic, each with its baseline. Green is better, red is worse, gray is a change under 1 pp.
+
+**4. Why this topic** (computed; each line appears only when its check passes):
+
+| Line | Rule |
+|---|---|
+| Broad | Counts the engines, countries and questions whose driver moved 3 pp or more in the adverse direction, out of those with data in both windows. |
+| Specific to the brand | Negative driver only. Shown when every other brand's negative share in the same answers moved less than 3 pp. |
+| Sudden | Shows the start date. Says the change "holds" only if every monthly window starting on or after that date is on the new side of the midpoint between the before and after averages. |
+| Rank | The topic's position by score. If the topic was pinned and is not #1, it names #1. |
+| A competitor gained | Shown when a competitor's like-for-like visibility in the topic rose 5 pp or more. |
+| Collection | "Not a collection problem" when the topic's current error rate is under 8%; otherwise a caution. |
+
+**5. What the team should do** (rule-based): one of three fixed sets of suggestions, chosen by the driver (negative share up, own-site citations down, or visibility down), with the brand, topic and start date filled in. The line about reading a cited domain appears only when a domain other than the brand's own moved 3 pp or more in the topic. These are starting points I wrote, not conclusions from the data.
+
+**6. What this data cannot tell us:** two fixed limits that always apply (it cannot show why the change happened, or any traffic or sales impact), plus two computed checks:
+
+- **Domain check.** The domain whose share of citations in the topic moved most, excluding the brand's own site (checking own-site citations against themselves would be circular), and only if it moved 3 pp or more. The tool compares the driver for answers that cite it and answers that don't. A gap under 3 pp is reported as "no different", so the domain is a lead, not a cause. A larger gap is reported as a lead to check, not proof.
+- **Theme check.** Negative driver only. It compares how much negative mentions grew under each theme label. If the largest and smallest growth multiples are within 1.5× of each other, the rise is reported as spread across all themes; otherwise the theme with the largest rise is named, with the reminder that themes are labels, not verified product facts.
+
+**7. Chart.** The driver and the brand's visibility in the topic, for each of the manifest's six monthly windows.
+
+**8. Before and after.** The "after" answer is the first answer on or after the start date that shows the problem. The "before" answer is the latest earlier answer to the same question on the same engine that does not. Each shows the one sentence naming the brand, with its sentiment and theme label. (`--appendix` shows up to four "after" answers, one per engine.)
+
+**9. Also worth watching.** Up to three other topics scoring 3 pp or more, each with the moves that triggered it: visibility, negative share or own-site citations moving 3 pp or more, a competitor gaining 5 pp or more, an error rate of 8% or more, or a small sample.
+
+**10. Can we trust the numbers?** How many data checks passed, collection coverage by country, and any error hotspot. A hotspot is an engine × country × topic cell with at least 200 attempts and an error rate of at least 8% or twice the overall rate; the brief names the topic and country with the most such cells. It ends with overall visibility pooled vs like for like, and why they differ.
+
+**11. Footer.** Where to find every number (`metrics.json`), every answer behind the pick (`evidence.csv`) and every topic (`ranking.csv`), and the `--appendix` option for the detailed tables.
 
 ## Exploratory dashboard
 
@@ -127,13 +173,13 @@ The score is a ranking aid, not a measure of business value. That is a judgment 
 ## How the work was checked
 
 - **Unit tests.** `tests/test_metrics.py` builds a 10-answer export, including duplicates, an error and missing collections, and checks every measure against numbers worked out by hand. One test initially failed because my hand calculation was wrong, not the code; I corrected the expected value with the working shown in the test.
-- **Independent recount.** A separate script, sharing no code with the tool, recounted the headline numbers straight from the raw file:
+- **Independent recount.** `checks/independent_recount.py` imports nothing from `aeo/`. It re-implements deduplication, period assignment and each formula on its own, recounts the headline numbers straight from the raw file, and compares them with the tool's `metrics.json`:
   - Coordinated outfits negative share: 11.3% to 33.8%;
   - Studio equipment own-site citation: 36.8% to 11.7%;
   - overall visibility: 38.94% to 37.55%;
   - like-for-like change: +0.735 pp over 2,112 cells.
 
-  The tool matches all of them.
+  All eight values match to 0.01 pp. If the tool had a bug in loading, deduplication, dating or a formula, the two would disagree. To confirm the check itself works, I changed one number in a copy of `metrics.json` by 0.5 pp, and the script reported the mismatch and exited with an error.
 - **Reading the answers.** I read several full answers to confirm that the sentiment and theme labels match the sentence naming the brand.
 - **Other windows.** The tool was run on other windows (`--recent 28`, `M3` vs `M4`) and with an unknown topic, to check that the options and errors behave.
 - **Visual check.** The brief was opened in a browser at desktop and phone widths.

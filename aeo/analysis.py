@@ -252,7 +252,10 @@ def pick_examples(ex, rows, cd, driver, num, den, n):
     engines; plus one before the change on the same question for contrast."""
     own = ex.owned
     pivot = cd["date"] if cd else None
-    after = [r for r in M.ok(rows) if (pivot is None or r["d"] >= pivot) and den(r) and num(r)]
+    # "Problem" is the adverse outcome: a negative mention for the negative driver,
+    # but NOT being named / NOT citing the own site for the other two drivers.
+    problem = num if driver == "negative" else (lambda r: not num(r))
+    after = [r for r in M.ok(rows) if (pivot is None or r["d"] >= pivot) and den(r) and problem(r)]
     after.sort(key=lambda r: (r["d"], r["id"]))
     picked, engines = [], set()
     for r in after:
@@ -263,7 +266,7 @@ def pick_examples(ex, rows, cd, driver, num, den, n):
             break
     if picked and pivot:
         p0 = picked[0][1]
-        before = [r for r in M.ok(rows) if r["d"] < pivot and r["p"] == p0["p"] and r["m"] == p0["m"] and den(r) and not num(r)]
+        before = [r for r in M.ok(rows) if r["d"] < pivot and r["p"] == p0["p"] and r["m"] == p0["m"] and den(r) and not problem(r)]
         if before:
             picked.insert(0, ("before", max(before, key=lambda r: r["d"])))
     out = []
